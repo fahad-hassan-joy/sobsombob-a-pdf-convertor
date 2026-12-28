@@ -679,3 +679,10 @@ const TOOLS = [
       meta: `Merged ${files.length} PDF(s) • ${mergedPdf.getPageCount()} pages`,
     };
   }
+  async function processSplitPdf(files) {
+    const { PDFDocument } = PDFLib;
+    const sourceFile = files[0];
+    setProgress(25, `Reading ${sourceFile.name}...`);
+    const bytes = await sourceFile.arrayBuffer();
+    const srcPdf = await PDFDocument.load(bytes, { ignoreEncryption: true });
+    const totalPages = srcPdf.getPageCount();
