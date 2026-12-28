@@ -391,3 +391,22 @@ const TOOLS = [
               id="pageNumPosition"
               class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-[#1e3a8a] focus:outline-none"
             >
+              <option value="bottom-center" selected>Bottom Center</option>
+              <option value="bottom-right">Bottom Right</option>
+              <option value="top-right">Top Right</option>
+            </select>
+          </div>
+          <div>
+            <label for="pageNumStart" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+              Start From
+            </label>
+            <input
+              type="number"
+              id="pageNumStart"
+              value="1"
+              min="1"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-[#1e3a8a] focus:outline-none"
+            />
+          </div>
+        </div>
+      `;
