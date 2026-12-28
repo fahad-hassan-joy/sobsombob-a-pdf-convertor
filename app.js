@@ -749,3 +749,11 @@ const TOOLS = [
         page.drawImage(embeddedImage, { x: 0, y: 0, width: imgDims.width, height: imgDims.height });
       }
     }
+    setProgress(92, 'Generating PDF document...');
+    const outBytes = await pdfDoc.save();
+    return {
+      blob: new Blob([outBytes], { type: 'application/pdf' }),
+      filename: 'sob-sombob-images.pdf',
+      meta: `Converted ${files.length} image(s) into PDF`,
+    };
+  }
