@@ -622,3 +622,18 @@ const TOOLS = [
               ${formatBytes(file.size || 0)} • ${escapeHtml(file.type || 'file')}
             </p>
           </div>
+        </div>
+        <div class="flex shrink-0 items-center gap-1">
+          <button type="button" data-move="-1" data-idx="${idx}" aria-label="Move up" class="rounded-lg px-2 py-1 text-xs font-bold text-slate-500 hover:bg-slate-100">&uarr;</button>
+          <button type="button" data-move="1" data-idx="${idx}" aria-label="Move down" class="rounded-lg px-2 py-1 text-xs font-bold text-slate-500 hover:bg-slate-100">&darr;</button>
+          <button
+            type="button"
+            data-remove-index="${idx}"
+            aria-label="Remove ${escapeHtml(file.name)}"
+            class="shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-500 transition hover:bg-red-50 hover:text-red-600"
+          >
+            Remove
+          </button>
+        </div>
+      </div>
+    `).join('');
