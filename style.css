@@ -73,3 +73,8 @@ body {
     box-shadow: 0 0 0 10px rgba(217, 119, 6, 0);
   }
 }
+.dropzone-active {
+  border-color: #d97706 !important;
+  background-color: #fffbeb !important;
+  animation: dropzonePulse 1.4s infinite;
+}
