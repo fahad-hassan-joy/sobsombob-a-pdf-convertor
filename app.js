@@ -75,3 +75,16 @@ const TOOLS = [
     selectedFiles: [],
     lastObjectUrl: null,
   };
+// -------------------------------------------------------------------
+  // 3. DOM REFERENCES
+  // -------------------------------------------------------------------
+  const dom = {
+    gridView: document.getElementById('gridView'),
+    workspaceView: document.getElementById('workspaceView'),
+    categoryPills: document.getElementById('categoryPills'),
+    toolsGrid: document.getElementById('toolsGrid'),
+    toolSearchInput: document.getElementById('toolSearchInput'),
+    visibleToolsCount: document.getElementById('visibleToolsCount'),
+    resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+    emptySearchState: document.getElementById('emptySearchState'),
+    brandHomeBtn: document.getElementById('brandHomeBtn'),
