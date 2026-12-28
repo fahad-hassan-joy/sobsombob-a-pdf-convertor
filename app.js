@@ -592,3 +592,11 @@ const TOOLS = [
     hideBanner();
     hideDownloadBox();
   }
+  function renderFileList() {
+    const count = state.selectedFiles.length;
+    dom.selectedFilesCount.textContent = String(count);
+
+    const totalBytes = state.selectedFiles.reduce((sum, f) => sum + (f.size || 0), 0);
+    dom.totalBatchSizeBadge.textContent = `Total: ${formatBytes(totalBytes)}`;
+
+    dom.clearAllFilesBtn.classList.toggle('hidden', count === 0);
