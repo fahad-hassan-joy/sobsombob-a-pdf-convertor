@@ -710,3 +710,8 @@ const TOOLS = [
     const bytes = await sourceFile.arrayBuffer();
     const pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
     const pages = pdfDoc.getPages();
+    setProgress(65, `Rotating ${pages.length} page(s) by ${angle}°...`);
+    pages.forEach((page) => {
+      const current = page.getRotation().angle || 0;
+      page.setRotation(degrees((current + angle) % 360));
+    });
