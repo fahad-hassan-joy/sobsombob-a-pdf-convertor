@@ -102,3 +102,8 @@ body {
   animation: progressStripe 1s linear infinite;
   transition: width 0.25s ease;
 }
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
