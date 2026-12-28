@@ -1,1 +1,11 @@
-
+/* Base silver-gray canvas & smooth typography */
+:root {
+  --silver-canvas: #e5e7eb;
+  --silver-surface: #f1f3f6;
+  --silver-card: #f8fafc;
+  --silver-border: #cbd5e1;
+  --royal-cobalt: #1e3a8a;
+  --royal-cobalt-deep: #172554;
+  --royal-gold: #d97706;
+  --royal-gold-bright: #f59e0b;
+}
