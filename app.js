@@ -637,3 +637,14 @@ const TOOLS = [
         </div>
       </div>
     `).join('');
+    dom.fileListContainer.querySelectorAll('[data-move]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const i = Number(btn.dataset.idx);
+        const j = i + Number(btn.dataset.move);
+        const arr = state.selectedFiles;
+        if (j < 0 || j >= arr.length) return;
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+        renderFileList();
+        hideDownloadBox();
+      });
+    });
