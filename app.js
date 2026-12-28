@@ -559,3 +559,14 @@ const TOOLS = [
     void dom.gridView.offsetWidth;
     dom.gridView.classList.add('animate-view-enter');
   }
+  // -------------------------------------------------------------------
+  // 7. FILE SELECTION & LIST MANAGEMENT (NO SIZE LIMIT ENFORCED)
+  // -------------------------------------------------------------------
+  function addFilesToState(fileListLike) {
+    if (!fileListLike || fileListLike.length === 0) return;
+    const incoming = Array.from(fileListLike);
+
+    state.selectedFiles.push(...incoming);
+    renderFileList();
+    hideBanner();
+    hideDownloadBox();
