@@ -194,3 +194,8 @@ const TOOLS = [
       dom.progressStatusText.textContent = statusText;
     }
   }
+  function resetProgress() {
+    dom.progressSection.classList.add('hidden');
+    dom.progressBarFill.style.width = '0%';
+    dom.progressPercentText.textContent = '0%';
+  }
