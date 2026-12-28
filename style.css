@@ -44,3 +44,8 @@ body {
 .tool-card:hover .tool-title {
   color: #1e3a8a;
 }
+.tool-card:hover .tool-arrow {
+  opacity: 1;
+  transform: translateX(3px);
+  color: #d97706;
+}
