@@ -722,3 +722,8 @@ const TOOLS = [
       meta: `Rotated ${pages.length} page(s) by ${angle}°`,
     };
   }
+  async function processJpgToPdf(files) {
+    const { PDFDocument } = PDFLib;
+    const pdfDoc = await PDFDocument.create();
+    const fitSelect = document.getElementById('imgPageFitSelect');
+    const mode = fitSelect ? fitSelect.value : 'fit';
