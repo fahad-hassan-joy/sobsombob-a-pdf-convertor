@@ -410,3 +410,16 @@ const TOOLS = [
           </div>
         </div>
       `;
+      return;
+    }
+
+    if (toolId === 'organize-pdf') {
+      dom.toolOptionsContainer.innerHTML = `
+        <div>
+          <label for="orderInput" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">New page order</label>
+          <input type="text" id="orderInput" placeholder="e.g. 3,1,2 or 5-1 (reverse) or 1-3,7" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#1e3a8a] focus:outline-none" />
+          <p class="mt-1 text-xs text-slate-500">Pages not listed are removed. Repeat a number to duplicate a page.</p>
+        </div>
+      `;
+      return;
+    }
