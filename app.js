@@ -116,3 +116,13 @@ const TOOLS = [
     resultFileMeta: document.getElementById('resultFileMeta'),
     downloadResultLink: document.getElementById('downloadResultLink'),
   };
+  // -------------------------------------------------------------------
+  // 4. HELPER UTILITIES
+  // -------------------------------------------------------------------
+  function formatBytes(bytes) {
+    if (!Number.isFinite(bytes) || bytes <= 0) return '0 B';
+    const units = ['B', 'KB', 'MB', 'GB', 'TB'];
+    const i = Math.min(Math.floor(Math.log(bytes) / Math.log(1024)), units.length - 1);
+    const value = bytes / Math.pow(1024, i);
+    return `${value >= 100 || i === 0 ? value.toFixed(0) : value.toFixed(2)} ${units[i]}`;
+  }
