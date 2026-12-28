@@ -78,3 +78,12 @@ body {
   background-color: #fffbeb !important;
   animation: dropzonePulse 1.4s infinite;
 }
+/* Progress bar shimmer */
+@keyframes progressStripe {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 32px 0;
+  }
+}
