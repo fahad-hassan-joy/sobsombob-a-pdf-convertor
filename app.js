@@ -185,3 +185,12 @@ const TOOLS = [
     dom.feedbackBanner.classList.add('hidden');
     dom.feedbackBanner.textContent = '';
   }
+  function setProgress(percent, statusText) {
+    dom.progressSection.classList.remove('hidden');
+    const clamped = Math.max(0, Math.min(100, Math.round(percent)));
+    dom.progressBarFill.style.width = `${clamped}%`;
+    dom.progressPercentText.textContent = `${clamped}%`;
+    if (statusText) {
+      dom.progressStatusText.textContent = statusText;
+    }
+  }
