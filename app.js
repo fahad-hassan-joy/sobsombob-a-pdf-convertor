@@ -693,3 +693,10 @@ const TOOLS = [
     const outPdf = await PDFDocument.create();
     const copied = await outPdf.copyPages(srcPdf, pageIndices);
     copied.forEach((p) => outPdf.addPage(p));
+    const outBytes = await outPdf.save();
+    return {
+      blob: new Blob([outBytes], { type: 'application/pdf' }),
+      filename: `sob-sombob-split-${sourceFile.name.replace(/\.pdf$/i, '')}.pdf`,
+      meta: `Extracted ${pageIndices.length} of ${totalPages} page(s)`,
+    };
+  }
