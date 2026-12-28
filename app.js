@@ -423,3 +423,11 @@ const TOOLS = [
       `;
       return;
     }
+    if (toolId === 'compare-pdf') {
+      dom.toolOptionsContainer.innerHTML = `
+        <div class="rounded-xl border border-slate-200 bg-white p-3.5 text-xs leading-relaxed text-slate-600">
+          Add exactly <strong>2 PDF files</strong> (old version first). You get a report with page counts, sizes and which pages have different text.
+        </div>
+      `;
+      return;
+    }
