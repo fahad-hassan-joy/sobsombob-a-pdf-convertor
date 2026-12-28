@@ -460,3 +460,12 @@ const TOOLS = [
       `;
       return;
     }
+    if (toolId === 'crop-pdf') {
+      dom.toolOptionsContainer.innerHTML = `
+        <div>
+          <label for="cropMarginInput" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">Crop margin on every side (mm)</label>
+          <input type="number" id="cropMarginInput" value="10" min="0" max="100" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#1e3a8a] focus:outline-none" />
+        </div>
+      `;
+      return;
+    }
