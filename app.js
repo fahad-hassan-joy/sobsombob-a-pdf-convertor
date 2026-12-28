@@ -108,3 +108,11 @@ const TOOLS = [
     progressStatusText: document.getElementById('progressStatusText'),
     progressPercentText: document.getElementById('progressPercentText'),
     progressBarFill: document.getElementById('progressBarFill'),
+    feedbackBanner: document.getElementById('feedbackBanner'),
+    processActionBtn: document.getElementById('processActionBtn'),
+    processActionLabel: document.getElementById('processActionLabel'),
+    downloadResultBox: document.getElementById('downloadResultBox'),
+    resultFileName: document.getElementById('resultFileName'),
+    resultFileMeta: document.getElementById('resultFileMeta'),
+    downloadResultLink: document.getElementById('downloadResultLink'),
+  };
