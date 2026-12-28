@@ -181,3 +181,7 @@ const TOOLS = [
 
     dom.feedbackBanner.textContent = message;
   }
+  function hideBanner() {
+    dom.feedbackBanner.classList.add('hidden');
+    dom.feedbackBanner.textContent = '';
+  }
