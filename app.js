@@ -431,3 +431,18 @@ const TOOLS = [
       `;
       return;
     }
+    if (toolId === 'sign-pdf') {
+      dom.toolOptionsContainer.innerHTML = `
+        <div class="space-y-3">
+          <div>
+            <label for="signTextInput" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">Signature text (English letters)</label>
+            <input type="text" id="signTextInput" placeholder="Your name" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#1e3a8a] focus:outline-none" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="signPageSelect" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">Page</label>
+              <select id="signPageSelect" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-800 focus:border-[#1e3a8a] focus:outline-none">
+                <option value="last">Last page</option>
+                <option value="first">First page</option>
+                <option value="all">All pages</option>
+              </select>
