@@ -65,3 +65,13 @@ const TOOLS = [
     { id: 'translate-pdf', name: 'Translate PDF', category: 'convert', accent: '#5b21b6', accept: '.pdf,.txt,.md', desc: 'Prepare multilingual translation notes & bilingual summary output.' },
     { id: 'pdf-to-markdown', name: 'PDF to Markdown', category: 'convert', accent: '#6d28d9', accept: '.pdf,.txt,.html', desc: 'Convert document structure and notes into clean Markdown (.md).' },
   ];
+  // -------------------------------------------------------------------
+  // 2. APPLICATION STATE (ZERO FILE SIZE LIMITS)
+  // -------------------------------------------------------------------
+  const state = {
+    activeCategory: 'all',
+    searchQuery: '',
+    currentTool: null,
+    selectedFiles: [],
+    lastObjectUrl: null,
+  };
