@@ -254,3 +254,14 @@ const TOOLS = [
         tool.category.toLowerCase().includes(query);
       return matchesCategory && matchesQuery;
     });
+    dom.visibleToolsCount.textContent = String(filtered.length);
+
+    const isFiltered = state.activeCategory !== 'all' || Boolean(query);
+    dom.resetFiltersBtn.classList.toggle('hidden', !isFiltered);
+    dom.resetFiltersBtn.classList.toggle('inline-flex', isFiltered);
+
+    if (filtered.length === 0) {
+      dom.toolsGrid.innerHTML = '';
+      dom.emptySearchState.classList.remove('hidden');
+      return;
+    }
