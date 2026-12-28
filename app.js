@@ -528,3 +528,12 @@ const TOOLS = [
     const isDirectPdf = REAL_PDF_TOOLS.has(tool.id);
     dom.engineModePill.textContent = isDirectPdf ? 'pdf-lib Client Engine' : 'Sob Sombob Studio';
     dom.processActionLabel.textContent = `${tool.name} — Run Now`;
+    renderToolOptions(tool.id);
+    renderFileList();
+    resetProgress();
+    hideBanner();
+    hideDownloadBox();
+    dom.processActionBtn.disabled = !isDirectPdf;
+    if (!isDirectPdf) {
+      showBanner('warn', 'Coming soon: this tool is not built yet, so it is disabled instead of producing a fake file.');
+    }
