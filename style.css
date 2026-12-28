@@ -107,3 +107,6 @@ body {
   width: 8px;
   height: 8px;
 }
+::-webkit-scrollbar-track {
+  background: #e2e8f0;
+}
