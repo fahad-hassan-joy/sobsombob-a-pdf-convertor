@@ -727,3 +727,8 @@ const TOOLS = [
     const pdfDoc = await PDFDocument.create();
     const fitSelect = document.getElementById('imgPageFitSelect');
     const mode = fitSelect ? fitSelect.value : 'fit';
+    for (let i = 0; i < files.length; i++) {
+      const file = files[i];
+      setProgress(15 + Math.round(((i + 0.5) / files.length) * 70), `Embedding image ${i + 1} of ${files.length}...`);
+      const bytes = await file.arrayBuffer();
+      const embeddedImage = await embedAnyImage(pdfDoc, file, bytes);
