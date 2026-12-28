@@ -520,3 +520,11 @@ const TOOLS = [
     dom.fileInput.value = '';
     dom.fileInput.accept = tool.accept || '*/*';
     dom.acceptedFormatsText.textContent = tool.accept || 'Any file format';
+    dom.workspaceIconBadge.style.backgroundColor = tool.accent;
+    dom.workspaceIconBadge.innerHTML = getToolIconSvg(tool.id, 'h-5 w-5');
+    dom.workspaceTitle.textContent = tool.name;
+    dom.workspaceSubtitle.textContent = tool.desc;
+
+    const isDirectPdf = REAL_PDF_TOOLS.has(tool.id);
+    dom.engineModePill.textContent = isDirectPdf ? 'pdf-lib Client Engine' : 'Sob Sombob Studio';
+    dom.processActionLabel.textContent = `${tool.name} — Run Now`;
