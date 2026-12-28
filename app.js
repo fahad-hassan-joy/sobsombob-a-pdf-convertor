@@ -161,3 +161,11 @@ const TOOLS = [
     }
     return `<svg class="${sizeClass}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>`;
   }
+  function showBanner(type, message) {
+    dom.feedbackBanner.classList.remove(
+      'hidden',
+      'border-blue-200', 'bg-blue-50', 'text-blue-900',
+      'border-amber-300', 'bg-amber-50', 'text-amber-950',
+      'border-red-200', 'bg-red-50', 'text-red-800',
+      'border-emerald-200', 'bg-emerald-50', 'text-emerald-900'
+    );
