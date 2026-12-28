@@ -234,3 +234,14 @@ const TOOLS = [
         </button>
       `;
     }).join('');
+    dom.categoryPills.querySelectorAll('.category-pill').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeCategory = btn.getAttribute('data-category');
+        renderCategoryPills();
+        renderToolsGrid();
+      });
+    });
+  }
+
+  function renderToolsGrid() {
+    const query = state.searchQuery.trim().toLowerCase();
