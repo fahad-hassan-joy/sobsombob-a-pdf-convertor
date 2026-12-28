@@ -648,3 +648,10 @@ const TOOLS = [
         hideDownloadBox();
       });
     });
+    dom.fileListContainer.querySelectorAll('[data-remove-index]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-remove-index'));
+        removeFileAt(idx);
+      });
+    });
+  }
