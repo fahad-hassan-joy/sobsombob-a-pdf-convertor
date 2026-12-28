@@ -199,3 +199,16 @@ const TOOLS = [
     dom.progressBarFill.style.width = '0%';
     dom.progressPercentText.textContent = '0%';
   }
+  function publishDownload(blob, filename, metaText) {
+    if (state.lastObjectUrl) {
+      URL.revokeObjectURL(state.lastObjectUrl);
+    }
+    const url = URL.createObjectURL(blob);
+    state.lastObjectUrl = url;
+
+    dom.resultFileName.textContent = filename;
+    dom.resultFileMeta.textContent = `${metaText} • ${formatBytes(blob.size)}`;
+    dom.downloadResultLink.href = url;
+    dom.downloadResultLink.download = filename;
+    dom.downloadResultBox.classList.remove('hidden');
+  }
