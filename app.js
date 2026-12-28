@@ -686,3 +686,10 @@ const TOOLS = [
     const bytes = await sourceFile.arrayBuffer();
     const srcPdf = await PDFDocument.load(bytes, { ignoreEncryption: true });
     const totalPages = srcPdf.getPageCount();
+    const rangeInput = document.getElementById('splitRangeInput');
+    const pageIndices = parsePageList(rangeInput ? rangeInput.value : '1-2', totalPages, false);
+
+    setProgress(65, `Extracting ${pageIndices.length} page(s)...`);
+    const outPdf = await PDFDocument.create();
+    const copied = await outPdf.copyPages(srcPdf, pageIndices);
+    copied.forEach((p) => outPdf.addPage(p));
