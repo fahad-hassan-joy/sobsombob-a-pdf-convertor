@@ -469,3 +469,11 @@ const TOOLS = [
       `;
       return;
     }
+    if (toolId === 'merge-pdf') {
+      dom.toolOptionsContainer.innerHTML = `
+        <div class="rounded-xl border border-slate-200 bg-white p-3.5 text-xs leading-relaxed text-slate-600">
+          Add 2 or more PDF files in the order you want them merged. Files are combined in your browser with <strong class="text-[#1e3a8a]">no file size limit</strong>.
+        </div>
+      `;
+      return;
+    }
