@@ -788,3 +788,16 @@ const TOOLS = [
         rotate: degrees(32),
       });
     });
+    const outBytes = await pdfDoc.save();
+    return {
+      blob: new Blob([outBytes], { type: 'application/pdf' }),
+      filename: `sob-sombob-watermarked-${sourceFile.name.replace(/\.pdf$/i, '')}.pdf`,
+      meta: `Added watermark "${wmText}" to ${pages.length} page(s)`,
+    };
+  }
+
+  async function processPageNumbersPdf(files) {
+    const { PDFDocument, rgb, StandardFonts } = PDFLib;
+    const sourceFile = files[0];
+    const posSelect = document.getElementById('pageNumPosition');
+    const startInput = document.getElementById('pageNumStart')
