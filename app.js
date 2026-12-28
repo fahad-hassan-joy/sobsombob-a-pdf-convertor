@@ -380,3 +380,14 @@ const TOOLS = [
       `;
       return;
     }
+    if (toolId === 'page-numbers') {
+      dom.toolOptionsContainer.innerHTML = `
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label for="pageNumPosition" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+              Position
+            </label>
+            <select
+              id="pageNumPosition"
+              class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm font-semibold text-slate-800 focus:border-[#1e3a8a] focus:outline-none"
+            >
