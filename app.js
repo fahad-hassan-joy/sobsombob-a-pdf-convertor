@@ -715,3 +715,10 @@ const TOOLS = [
       const current = page.getRotation().angle || 0;
       page.setRotation(degrees((current + angle) % 360));
     });
+    const outBytes = await pdfDoc.save();
+    return {
+      blob: new Blob([outBytes], { type: 'application/pdf' }),
+      filename: `sob-sombob-rotated-${angle}deg.pdf`,
+      meta: `Rotated ${pages.length} page(s) by ${angle}°`,
+    };
+  }
