@@ -570,3 +570,11 @@ const TOOLS = [
     renderFileList();
     hideBanner();
     hideDownloadBox();
+    const totalBytes = state.selectedFiles.reduce((acc, f) => acc + (f.size || 0), 0);
+    if (totalBytes > 250 * 1024 * 1024) {
+      showBanner(
+        'warn',
+        `Large file size (${formatBytes(totalBytes)}) Detected. There is no limit, but very large files may take some time to process depending on the browser's memory.`
+      );
+    }
+  }
