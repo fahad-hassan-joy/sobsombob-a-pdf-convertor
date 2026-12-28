@@ -771,3 +771,20 @@ const TOOLS = [
     const pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
     const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
     const pages = pdfDoc.getPages();
+    setProgress(65, `Stamping watermark on ${pages.length} page(s)...`);
+    pages.forEach((page) => {
+      const { width, height } = page.getSize();
+      const fontSize = Math.max(18, Math.min(48, width / 12));
+      const w = font.widthOfTextAtSize(wmText, fontSize);
+      const rad = (32 * Math.PI) / 180;
+      const off = fontSize * 0.35;
+      page.drawText(wmText, {
+        x: width / 2 - (w / 2) * Math.cos(rad) + off * Math.sin(rad),
+        y: height / 2 - (w / 2) * Math.sin(rad) - off * Math.cos(rad),
+        size: fontSize,
+        font,
+        color: rgb(0.118, 0.227, 0.541),
+        opacity,
+        rotate: degrees(32),
+      });
+    });
