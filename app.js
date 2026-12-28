@@ -299,3 +299,15 @@ const TOOLS = [
         </button>
       `;
     }).join('');
+    dom.toolsGrid.querySelectorAll('.tool-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        const toolId = card.getAttribute('data-tool-id');
+        openToolWorkspace(toolId);
+      });
+    });
+  }
+
+  // -------------------------------------------------------------------
+  // 6. WORKSPACE NAVIGATION & TOOL OPTIONS
+  // -------------------------------------------------------------------
+  function renderToolOptions(toolId) {
