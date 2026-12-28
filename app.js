@@ -223,3 +223,14 @@ const TOOLS = [
         : 'bg-[#f8fafc] text-slate-700 border-slate-300 hover:border-[#1e3a8a] hover:text-[#1e3a8a] hover:bg-white';
 
       return `
+        <button
+          type="button"
+          role="tab"
+          aria-selected="${isActive}"
+          data-category="${cat.id}"
+          class="category-pill rounded-full border px-4 py-1.5 text-xs font-bold tracking-wide transition sm:text-sm ${activeClasses}"
+        >
+          ${escapeHtml(cat.label)}
+        </button>
+      `;
+    }).join('');
