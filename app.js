@@ -511,3 +511,12 @@ const TOOLS = [
       </div>
     `;
   }
+  function openToolWorkspace(toolId) {
+    const tool = TOOLS.find((t) => t.id === toolId);
+    if (!tool) return;
+
+    state.currentTool = tool;
+    state.selectedFiles = [];
+    dom.fileInput.value = '';
+    dom.fileInput.accept = tool.accept || '*/*';
+    dom.acceptedFormatsText.textContent = tool.accept || 'Any file format';
