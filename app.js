@@ -600,3 +600,11 @@ const TOOLS = [
     dom.totalBatchSizeBadge.textContent = `Total: ${formatBytes(totalBytes)}`;
 
     dom.clearAllFilesBtn.classList.toggle('hidden', count === 0);
+    if (count === 0) {
+      dom.fileListContainer.innerHTML = `
+        <div class="rounded-xl border border-slate-200/90 bg-white/70 py-6 text-center text-xs font-medium text-slate-500">
+          No files have been added yet. Select any file, large or small.
+        </div>
+      `;
+      return;
+    }
