@@ -35,3 +35,9 @@ body {
               box-shadow 0.26s cubic-bezier(0.22, 1, 0.36, 1),
               border-color 0.26s ease;
 }
+.tool-card:hover {
+  transform: translateY(-5px);
+  border-color: #1e3a8a;
+  box-shadow: 0 14px 26px -8px rgba(30, 58, 138, 0.16),
+              0 0 0 1px rgba(217, 119, 6, 0.32);
+}
