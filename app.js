@@ -987,3 +987,13 @@ const TOOLS = [
       host.remove();
     }
   }
+  async function processWordToPdf(files) {
+    const f = files[0];
+    if (/\.docx$/i.test(f.name)) return await renderDocxToPdf(f);
+    setProgress(25, `Reading ${f.name}...`);
+    let text;
+    if (/\.(txt|rtf)$/i.test(f.name)) {
+      text = await f.text();
+    } else {
+      throw new Error('Only .docx and .txt are supported (old .doc is not).');
+    }
