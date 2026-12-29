@@ -1151,3 +1151,15 @@ const TOOLS = [
   async function handleProcessAction() {
     const tool = state.currentTool;
     if (!tool) return;
+    hideBanner();
+    hideDownloadBox();
+
+    if (state.selectedFiles.length === 0) {
+      showBanner('error', 'Please select at least one file first or drag and drop it.');
+      return;
+    }
+
+    if (tool.id === 'merge-pdf' && state.selectedFiles.length < 2) {
+      showBanner('warn', 'Select at least 2 PDF files (any size) to merge PDFs.');
+      return;
+    }
