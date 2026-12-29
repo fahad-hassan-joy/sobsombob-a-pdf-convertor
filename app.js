@@ -929,3 +929,22 @@ const TOOLS = [
       await page.render({ canvasContext: ctx, viewport: vp }).promise;
       blobs.push(await new Promise((res) => canvas.toBlob(res, 'image/jpeg', 0.92)));
     }
+    if (blobs.length === 1) {
+      return { blob: blobs[0], filename: `${base}-page-1.jpg`, meta: '1 page exported' };
+    }
+    const zip = new JSZip();
+    blobs.forEach((b, i) => zip.file(`${base}-page-${i + 1}.jpg`, b));
+    return { blob: await zip.generateAsync({ type: 'blob' }), filename: `${base}-jpg.zip`, meta: `${blobs.length} pages exported (ZIP)` };
+  }
+
+  async function processPdfToText(tool, files) {
+    const lib = await loadPdfJs();
+    const f = files[0];
+    const base = f.name.replace(/\.pdf$/i, '');
+    const pdf = await lib.getDocument({ data: await f.arrayBuffer() }).promise;
+    const pages = [];
+    for (let i = 1; i <= pdf.numPages; i++) {
+      setProgress(10 + Math.round((i / pdf.numPages) * 80), `Reading page ${i} of ${pdf.numPages}...`);
+      const tc = await (await pdf.getPage(i)).getTextContent();
+      pages.push(tc.items.map((it) => it.str + (it.hasEOL ? '\n' : ' ')).join('').trim());
+    }
