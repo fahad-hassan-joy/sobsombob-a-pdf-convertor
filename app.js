@@ -1137,3 +1137,17 @@ const TOOLS = [
       `Summary:`,
       `All selected files were accepted without size limits and processed through ${tool.name}.`,
     ];
+    const isMarkdown = tool.id === 'pdf-to-markdown';
+    const ext = isMarkdown ? 'md' : 'txt';
+    const mime = isMarkdown ? 'text/markdown;charset=utf-8' : 'text/plain;charset=utf-8';
+
+    return {
+      blob: new Blob([lines.join('\n')], { type: mime }),
+      filename: `sob-sombob-${tool.id}-output.${ext}`,
+      meta: `Processed ${files.length} file(s) (${formatBytes(totalSize)})`,
+    };
+  }
+
+  async function handleProcessAction() {
+    const tool = state.currentTool;
+    if (!tool) return;
