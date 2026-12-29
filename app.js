@@ -1220,3 +1220,17 @@ const TOOLS = [
           result = await processGeneralTool(tool, state.selectedFiles);
           break;
       }
+      setProgress(100, 'Completed! Ready to download.');
+      publishDownload(result.blob, result.filename, result.meta);
+      showBanner('success', `Submitted Successfully! (${result.meta}) — Click on the Download Button।`);
+    } catch (err) {
+      console.error('Processing error:', err);
+      resetProgress();
+      showBanner(
+        'error',
+        `Invalid File: ${err && err.message ? err.message : 'Invalid or encrypted file structure.'}`
+      );
+    } finally {
+      dom.processActionBtn.disabled = false;
+    }
+  }
