@@ -1292,3 +1292,17 @@ const TOOLS = [
         dom.dropZone.classList.remove('dropzone-active');
       });
     });
+    dom.dropZone.addEventListener('drop', (e) => {
+      const dt = e.dataTransfer;
+      if (dt && dt.files && dt.files.length > 0) {
+        addFilesToState(dt.files);
+      }
+    });
+
+    dom.processActionBtn.addEventListener('click', handleProcessAction);
+  }
+
+  renderCategoryPills();
+  renderToolsGrid();
+  bindEvents();
+})();
