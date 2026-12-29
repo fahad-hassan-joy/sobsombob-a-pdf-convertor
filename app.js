@@ -1091,3 +1091,24 @@ const TOOLS = [
     lines.push(diff.length ? 'Differences:' : 'No text differences found.', ...diff.map((d) => '  - ' + d));
     return { blob: new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }), filename: 'sob-sombob-compare-report.txt', meta: diff.length ? `${diff.length} page(s) differ` : 'Identical text' };
   }
+  async function processSignPdf(files) {
+    const { PDFDocument, rgb, StandardFonts } = PDFLib;
+    const f = files[0];
+    const name = ((document.getElementById('signTextInput') || {}).value || '').trim();
+    if (!name) throw new Error('Please type your signature text.');
+    const which = (document.getElementById('signPageSelect') || {}).value || 'last';
+    const pos = (document.getElementById('signPosSelect') || {}).value || 'right';
+    const pdfDoc = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true });
+    const font = await pdfDoc.embedFont(StandardFonts.TimesRomanItalic);
+    const pages = pdfDoc.getPages();
+    const targets = which === 'all' ? pages : [which === 'first' ? pages[0] : pages[pages.length - 1]];
+    targets.forEach((page) => {
+      const { width } = page.getSize();
+      const size = 26;
+      const w = font.widthOfTextAtSize(name, size);
+      const x = pos === 'left' ? 48 : pos === 'center' ? (width - w) / 2 : width - w - 48;
+      page.drawText(name, { x, y: 56, size, font, color: rgb(0.1, 0.15, 0.5) });
+      page.drawLine({ start: { x: x - 4, y: 50 }, end: { x: x + w + 4, y: 50 }, thickness: 0.8, color: rgb(0.4, 0.4, 0.4) });
+    });
+    return { blob: new Blob([await pdfDoc.save()], { type: 'application/pdf' }), filename: `sob-sombob-signed-${f.name}`, meta: `Signed ${targets.length} page(s)` };
+  }
