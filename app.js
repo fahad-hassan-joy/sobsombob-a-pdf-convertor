@@ -1078,3 +1078,16 @@ const TOOLS = [
       }
       docs.push({ f: files[i], texts });
     }
+    const [a, b] = docs;
+    const lines = ['Sob Sombob - PDF COMPARE REPORT', '==============================', '',
+      `A: ${a.f.name} | ${a.texts.length} page(s) | ${formatBytes(a.f.size)}`,
+      `B: ${b.f.name} | ${b.texts.length} page(s) | ${formatBytes(b.f.size)}`, ''];
+    const diff = [];
+    for (let i = 0; i < Math.max(a.texts.length, b.texts.length); i++) {
+      if (a.texts[i] === undefined) diff.push(`Page ${i + 1}: only in B`);
+      else if (b.texts[i] === undefined) diff.push(`Page ${i + 1}: only in A`);
+      else if (a.texts[i] !== b.texts[i]) diff.push(`Page ${i + 1}: text is different`);
+    }
+    lines.push(diff.length ? 'Differences:' : 'No text differences found.', ...diff.map((d) => '  - ' + d));
+    return { blob: new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }), filename: 'sob-sombob-compare-report.txt', meta: diff.length ? `${diff.length} page(s) differ` : 'Identical text' };
+  }
