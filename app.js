@@ -893,3 +893,20 @@ const TOOLS = [
         p.setCropBox(box.x + m, box.y + m, box.width - 2 * m, box.height - 2 * m);
       }
     });
+    const out = await pdfDoc.save();
+    return {
+      blob: new Blob([out], { type: 'application/pdf' }),
+      filename: `sob-sombob-cropped-${f.name}`,
+      meta: `Cropped ${mm}mm from ${pages.length} page(s)`,
+    };
+  }
+
+  async function loadPdfJs() {
+    if (!window._pdfjsReady) {
+      const url = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      const code = await (await fetch(url)).text();
+      pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+      window._pdfjsReady = true;
+    }
+    return pdfjsLib;
+  }
