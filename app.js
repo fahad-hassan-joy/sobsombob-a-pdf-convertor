@@ -801,3 +801,11 @@ const TOOLS = [
     const sourceFile = files[0];
     const posSelect = document.getElementById('pageNumPosition');
     const startInput = document.getElementById('pageNumStart')
+    const position = posSelect ? posSelect.value : 'bottom-center';
+    const startNum = Math.max(1, parseInt(startInput ? startInput.value : '1', 10) || 1);
+
+    setProgress(25, `Reading ${sourceFile.name}...`);
+    const bytes = await sourceFile.arrayBuffer();
+    const pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+    const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+    const pages = pdfDoc.getPages();
