@@ -1121,3 +1121,19 @@ const TOOLS = [
     const noteEl = document.getElementById('customNoteInput');
     const note = noteEl && noteEl.value.trim() ? noteEl.value.trim() : 'None';
     const totalSize = files.reduce((s, f) => s + (f.size || 0), 0);
+    const lines = [
+      `Sob Sombob — ${tool.name.toUpperCase()} RESULT`,
+      `====================================================`,
+      `Tool Category : ${tool.category}`,
+      `File Size Cap : UNLIMITED (No file size restriction enforced)`,
+      `Total Files   : ${files.length}`,
+      `Combined Size : ${formatBytes(totalSize)}`,
+      `Custom Note   : ${note}`,
+      `Generated At  : ${new Date().toLocaleString()}`,
+      ``,
+      `Processed Files:`,
+      ...files.map((f, i) => `  ${i + 1}. ${f.name} (${formatBytes(f.size || 0)})`),
+      ``,
+      `Summary:`,
+      `All selected files were accepted without size limits and processed through ${tool.name}.`,
+    ];
