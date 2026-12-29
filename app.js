@@ -1112,3 +1112,12 @@ const TOOLS = [
     });
     return { blob: new Blob([await pdfDoc.save()], { type: 'application/pdf' }), filename: `sob-sombob-signed-${f.name}`, meta: `Signed ${targets.length} page(s)` };
   }
+  async function processGeneralTool(tool, files) {
+    setProgress(35, `Analyzing ${files.length} file(s) with ${tool.name}...`);
+    await new Promise((r) => setTimeout(r, 260));
+    setProgress(75, `Preparing ${tool.name} output...`);
+    await new Promise((r) => setTimeout(r, 220));
+
+    const noteEl = document.getElementById('customNoteInput');
+    const note = noteEl && noteEl.value.trim() ? noteEl.value.trim() : 'None';
+    const totalSize = files.reduce((s, f) => s + (f.size || 0), 0);
