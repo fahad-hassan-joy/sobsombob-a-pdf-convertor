@@ -1205,3 +1205,18 @@ const TOOLS = [
           result = await processJpgToPdf(state.selectedFiles.filter((f) => !/\.pdf$/i.test(f.name)));
           break;
         case 'organize-pdf':
+          result = await processOrganizePdf(state.selectedFiles);
+          break;
+        case 'compare-pdf':
+          result = await processComparePdf(state.selectedFiles);
+          break;
+        case 'sign-pdf':
+          result = await processSignPdf(state.selectedFiles);
+          break;
+        case 'crop-pdf':
+          result = await processCropPdf(state.selectedFiles);
+          break;
+        default:
+          result = await processGeneralTool(tool, state.selectedFiles);
+          break;
+      }
