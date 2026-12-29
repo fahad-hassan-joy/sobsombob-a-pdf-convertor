@@ -1163,3 +1163,25 @@ const TOOLS = [
       showBanner('warn', 'Select at least 2 PDF files (any size) to merge PDFs.');
       return;
     }
+    dom.processActionBtn.disabled = true;
+    setProgress(12, 'Starting client-side processing...');
+
+    try {
+      let result;
+      switch (tool.id) {
+        case 'merge-pdf':
+          result = await processMergePdf(state.selectedFiles);
+          break;
+        case 'split-pdf':
+          result = await processSplitPdf(state.selectedFiles);
+          break;
+        case 'rotate-pdf':
+          result = await processRotatePdf(state.selectedFiles);
+          break;
+        case 'jpg-to-pdf':
+          result = await processJpgToPdf(state.selectedFiles);
+          break;
+        case 'watermark-pdf':
+          result = await processWatermarkPdf(state.selectedFiles);
+          break;
+        case 'page-numbers':
