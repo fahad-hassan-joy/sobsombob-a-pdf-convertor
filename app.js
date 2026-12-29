@@ -1038,3 +1038,19 @@ const TOOLS = [
     });
     return { blob: doc.output('blob'), filename: f.name.replace(/\.[^.]+$/, '') + '.pdf', meta: 'Text converted to PDF (images/formatting not kept)' };
   }
+  function parsePageList(str, total, allowDescending) {
+    const out = [];
+    const tokens = (str || '').split(',').map((t) => t.trim()).filter(Boolean);
+    if (!tokens.length) throw new Error('Please enter page numbers, e.g. 1-3 or 2,5.');
+    tokens.forEach((tok) => {
+      const m = tok.match(/^(\d+)(?:\s*-\s*(\d+))?$/);
+      if (!m) throw new Error(`"${tok}" is not a valid page number or range.`);
+      const a = parseInt(m[1], 10);
+      const b = m[2] ? parseInt(m[2], 10) : a;
+      if (a < 1 || b < 1 || a > total || b > total) throw new Error(`"${tok}" is out of range. This PDF has ${total} page(s).`);
+      if (a > b && !allowDescending) throw new Error(`"${tok}" is backwards. Use ${b}-${a}.`);
+      const step = a <= b ? 1 : -1;
+      for (let p = a; p !== b + step; p += step) out.push(p - 1);
+    });
+    return out;
+  }
