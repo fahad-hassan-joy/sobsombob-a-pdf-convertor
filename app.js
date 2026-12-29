@@ -958,3 +958,13 @@ const TOOLS = [
       '</body></html>';
     return { blob: new Blob(['\ufeff', html], { type: 'application/msword' }), filename: `${base}.doc`, meta: `${pages.length} page(s) to Word (text only)` };
   }
+  async function renderDocxToPdf(f) {
+    const host = document.createElement('div');
+    host.style.cssText = 'position:absolute;left:-99999px;top:0;';
+    document.body.appendChild(host);
+    try {
+      setProgress(15, 'Rendering Word layout...');
+      await docx.renderAsync(await f.arrayBuffer(), host, null, {
+        className: 'docx', inWrapper: false, breakPages: true, useBase64URL: true,
+        renderHeaders: true, renderFooters: true, renderFootnotes: true, renderEndnotes: true,
+      });
