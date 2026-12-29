@@ -872,3 +872,24 @@ const TOOLS = [
     if (isCompress && out.length >= f.size) {
       return { blob: new Blob([bytes], { type: 'application/pdf' }), filename: f.name, meta: 'Already optimized, no size reduction possible' };
     }
+    return {
+      blob: new Blob([out], { type: 'application/pdf' }),
+      filename: `sob-sombob-${isCompress ? 'compressed' : 'repaired'}-${f.name}`,
+      meta: isCompress ? `${formatBytes(f.size)} → ${formatBytes(out.length)}` : `Rebuilt ${pdfDoc.getPageCount()} page(s)`,
+    };
+  }
+
+  async function processCropPdf(files) {
+    const { PDFDocument } = PDFLib;
+    const f = files[0];
+    const mm = Math.max(0, parseFloat((document.getElementById('cropMarginInput') || {}).value) || 0);
+    const m = mm * 2.8346;
+    setProgress(30, `Reading ${f.name}...`);
+    const pdfDoc = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true });
+    const pages = pdfDoc.getPages();
+    pages.forEach((p) => {
+      const box = p.getMediaBox();
+      if (box.width > 2 * m + 10 && box.height > 2 * m + 10) {
+        p.setCropBox(box.x + m, box.y + m, box.width - 2 * m, box.height - 2 * m);
+      }
+    });
