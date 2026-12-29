@@ -37,3 +37,11 @@
 `PDF to PowerPoint`, `PDF to Excel`, `PowerPoint to PDF`, `Excel to PDF`, `Edit PDF`, `HTML to PDF`, `Unlock PDF`, `Protect PDF`, `PDF to PDF/A`, `OCR PDF`, `Redact PDF`, `PDF Forms`, `AI Summarizer`, and `Translate PDF` appear in the grid and are disabled in the workspace until implemented.
 
 ---
+
+## 📁 Project Structure
+
+```text
+.
+├── index.html   # Layout, CDN libraries, Tailwind config, header/grid/workspace views
+├── style.css    # Silver/cobalt/gold theme, animations, dropzone pulse, scrollbar
+└── app.js       # 31-tool catalog, file queue, PDF/DOCX processing, download manager
