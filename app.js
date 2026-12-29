@@ -849,3 +849,14 @@ const TOOLS = [
       if (mime.includes('png') || name.endsWith('.png')) return await pdfDoc.embedPng(bytes);
       if (mime.includes('jpeg') || mime.includes('jpg') || /\.jpe?g$/.test(name)) return await pdfDoc.embedJpg(bytes);
     } catch (e) {}
+    const bmp = await createImageBitmap(file);
+    const canvas = document.createElement('canvas');
+    canvas.width = bmp.width;
+    canvas.height = bmp.height;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(bmp, 0, 0);
+    const jpgBlob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', 0.92));
+    return await pdfDoc.embedJpg(await jpgBlob.arrayBuffer());
+  }
