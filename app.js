@@ -997,3 +997,19 @@ const TOOLS = [
     } else {
       throw new Error('Only .docx and .txt are supported (old .doc is not).');
     }
+    setProgress(60, 'Building PDF...');
+    if (/[^\u0000-\u00ff\u2010-\u2022]/.test(text)) {
+      try { await document.fonts.load('16px "Noto Sans Bengali"'); } catch (e) {}
+      const W = 1190, H = 1684, pad = 100, lh = 40;
+      const font = '24px "Noto Sans Bengali", "Noto Sans", sans-serif';
+      const wrap = document.createElement('canvas').getContext('2d');
+      wrap.font = font;
+      const rows = [];
+      text.split('\n').forEach((para) => {
+        let line = '';
+        para.split(' ').forEach((word) => {
+          const t = line ? line + ' ' + word : word;
+          if (wrap.measureText(t).width > W - pad * 2 && line) { rows.push(line); line = word; } else { line = t; }
+        });
+        rows.push(line);
+      });
