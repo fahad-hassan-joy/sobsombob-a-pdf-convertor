@@ -1247,3 +1247,23 @@ const TOOLS = [
         openToolWorkspace(targetId);
       });
     });
+    dom.toolSearchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value || '';
+      renderToolsGrid();
+    });
+
+    dom.resetFiltersBtn.addEventListener('click', () => {
+      state.activeCategory = 'all';
+      state.searchQuery = '';
+      dom.toolSearchInput.value = '';
+      renderCategoryPills();
+      renderToolsGrid();
+    });
+
+    dom.dropZone.addEventListener('click', () => dom.fileInput.click());
+    dom.dropZone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        dom.fileInput.click();
+      }
+    });
