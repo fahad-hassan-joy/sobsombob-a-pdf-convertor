@@ -809,3 +809,12 @@ const TOOLS = [
     const pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
     const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
     const pages = pdfDoc.getPages();
+    setProgress(65, `Numbering ${pages.length} page(s)...`);
+    pages.forEach((page, idx) => {
+      const numLabel = `Page ${startNum + idx} of ${startNum + pages.length - 1}`;
+      const { width, height } = page.getSize();
+      const fontSize = 11;
+      const textWidth = font.widthOfTextAtSize(numLabel, fontSize);
+
+      let x = (width - textWidth) / 2;
+      let y = 24;
