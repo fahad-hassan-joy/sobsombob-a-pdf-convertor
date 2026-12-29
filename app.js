@@ -1185,3 +1185,23 @@ const TOOLS = [
           result = await processWatermarkPdf(state.selectedFiles);
           break;
         case 'page-numbers':
+          result = await processPageNumbersPdf(state.selectedFiles);
+          break;
+        case 'compress-pdf':
+        case 'repair-pdf':
+          result = await processResavePdf(tool, state.selectedFiles);
+          break;
+        case 'pdf-to-jpg':
+          result = await processPdfToJpg(state.selectedFiles);
+          break;
+        case 'pdf-to-word':
+        case 'pdf-to-markdown':
+          result = await processPdfToText(tool, state.selectedFiles);
+          break;
+        case 'word-to-pdf':
+          result = await processWordToPdf(state.selectedFiles);
+          break;
+        case 'scan-to-pdf':
+          result = await processJpgToPdf(state.selectedFiles.filter((f) => !/\.pdf$/i.test(f.name)));
+          break;
+        case 'organize-pdf':
