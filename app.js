@@ -834,3 +834,18 @@ const TOOLS = [
         color: rgb(0.85, 0.46, 0.02),
       });
     });
+    const outBytes = await pdfDoc.save();
+    return {
+      blob: new Blob([outBytes], { type: 'application/pdf' }),
+      filename: `sob-sombob-numbered-${sourceFile.name.replace(/\.pdf$/i, '')}.pdf`,
+      meta: `Added page numbers (${pages.length} pages)`,
+    };
+  }
+
+  async function embedAnyImage(pdfDoc, file, bytes) {
+    const name = file.name.toLowerCase();
+    const mime = (file.type || '').toLowerCase();
+    try {
+      if (mime.includes('png') || name.endsWith('.png')) return await pdfDoc.embedPng(bytes);
+      if (mime.includes('jpeg') || mime.includes('jpg') || /\.jpe?g$/.test(name)) return await pdfDoc.embedJpg(bytes);
+    } catch (e) {}
