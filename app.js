@@ -818,3 +818,19 @@ const TOOLS = [
 
       let x = (width - textWidth) / 2;
       let y = 24;
+      if (position === 'bottom-right') {
+        x = width - textWidth - 36;
+        y = 24;
+      } else if (position === 'top-right') {
+        x = width - textWidth - 36;
+        y = height - 32;
+      }
+
+      page.drawText(numLabel, {
+        x,
+        y,
+        size: fontSize,
+        font,
+        color: rgb(0.85, 0.46, 0.02),
+      });
+    });
