@@ -1234,3 +1234,16 @@ const TOOLS = [
       dom.processActionBtn.disabled = false;
     }
   }
+  // -------------------------------------------------------------------
+  // 9. EVENT LISTENERS & INITIALIZATION
+  // -------------------------------------------------------------------
+  function bindEvents() {
+    dom.brandHomeBtn.addEventListener('click', closeToolWorkspace);
+    dom.backToGridBtn.addEventListener('click', closeToolWorkspace);
+
+    document.querySelectorAll('[data-quick-tool]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-quick-tool');
+        openToolWorkspace(targetId);
+      });
+    });
