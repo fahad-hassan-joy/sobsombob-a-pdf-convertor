@@ -1267,3 +1267,28 @@ const TOOLS = [
         dom.fileInput.click();
       }
     });
+    dom.addMoreFilesBtn.addEventListener('click', () => dom.fileInput.click());
+    dom.clearAllFilesBtn.addEventListener('click', clearAllFiles);
+
+    dom.fileInput.addEventListener('change', (e) => {
+      if (e.target.files && e.target.files.length > 0) {
+        addFilesToState(e.target.files);
+        e.target.value = '';
+      }
+    });
+
+    ['dragenter', 'dragover'].forEach((eventName) => {
+      dom.dropZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dom.dropZone.classList.add('dropzone-active');
+      });
+    });
+
+    ['dragleave', 'drop'].forEach((eventName) => {
+      dom.dropZone.addEventListener(eventName, (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dom.dropZone.classList.remove('dropzone-active');
+      });
+    });
