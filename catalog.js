@@ -87,7 +87,6 @@ const dom = {
   dropZone: document.getElementById('dropZone'),
   fileInput: document.getElementById('fileInput'),
   acceptedFormatsText: document.getElementById('acceptedFormatsText'),
-
   selectedFilesCount: document.getElementById('selectedFilesCount'),
   totalBatchSizeBadge: document.getElementById('totalBatchSizeBadge'),
   addMoreFilesBtn: document.getElementById('addMoreFilesBtn'),
