@@ -201,4 +201,11 @@ async function processGeneralTool(tool, files) {
 }
 const field = (id, label, type = 'text') => `<label class="mb-3 block text-sm font-semibold">${label}${type === 'area'
   ? `<textarea id="${id}" rows="4" class="input"></textarea>` : `<input id="${id}" type="${type}" class="input">`}</label>`;
-// commit: feat(extra-tools): add extra options
+
+const EXTRA_OPTIONS = {
+  'unlock-pdf': field('passInput', 'Current password', 'password'),
+  'protect-pdf': field('passInput', 'New password', 'password'),
+  'redact-pdf': field('redactInput', 'Words to hide (comma separated)'),
+  'edit-pdf': field('editTextInput', 'Text to add') + field('editPageInput', 'Page number', 'number'),
+  'pdf-forms': field('formInput', 'name=value, one per line (leave empty to list fields)', 'area'),
+};
