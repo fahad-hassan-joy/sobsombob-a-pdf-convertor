@@ -42,3 +42,11 @@ const outBytes = await outPdf.save();
     meta: `Extracted ${pageIndices.length} of ${totalPages} page(s)`,
   };
 }
+
+async function processRotatePdf(files) {
+  const { PDFDocument, degrees } = PDFLib;
+  const sourceFile = files[0];
+  const angleSelect = document.getElementById('rotateAngleSelect');
+  const angle = parseInt(angleSelect ? angleSelect.value : '90', 10) || 90;
+
+  setProgress(25, `Loading ${sourceFile.name}...`);
