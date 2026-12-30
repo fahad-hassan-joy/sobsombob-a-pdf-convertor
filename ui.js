@@ -350,3 +350,21 @@ function closeToolWorkspace() {
   void dom.gridView.offsetWidth;
   dom.gridView.classList.add('animate-view-enter');
 }
+
+function addFilesToState(fileListLike) {
+  if (!fileListLike || fileListLike.length === 0) return;
+  const incoming = Array.from(fileListLike);
+
+  state.selectedFiles.push(...incoming);
+  renderFileList();
+  hideBanner();
+  hideDownloadBox();
+
+  const totalBytes = state.selectedFiles.reduce((acc, f) => acc + (f.size || 0), 0);
+  if (totalBytes > 250 * 1024 * 1024) {
+    showBanner(
+      'warn',
+      `Large file size (${formatBytes(totalBytes)}) Detected. There is no limit, but very large files may take some time to process depending on the browser's memory.`
+    );
+  }
+}
