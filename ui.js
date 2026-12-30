@@ -335,3 +335,18 @@ dom.gridView.classList.add('hidden');
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+function closeToolWorkspace() {
+  state.currentTool = null;
+  state.selectedFiles = [];
+  dom.fileInput.value = '';
+  resetProgress();
+  hideBanner();
+  hideDownloadBox();
+
+  dom.workspaceView.classList.add('hidden');
+  dom.gridView.classList.remove('hidden');
+  dom.gridView.classList.remove('animate-view-enter');
+  void dom.gridView.offsetWidth;
+  dom.gridView.classList.add('animate-view-enter');
+}
