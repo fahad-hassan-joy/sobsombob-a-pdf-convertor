@@ -383,3 +383,14 @@ text.split('\n').forEach((para) => {
     }
     return { blob: pdfImg.output('blob'), filename: f.name.replace(/\.[^.]+$/, '') + '.pdf', meta: 'Converted with Bangla support (text is not selectable)' };
   }
+const doc = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+  doc.setFontSize(11);
+  const lines = doc.splitTextToSize(text, 495);
+  let y = 56;
+  lines.forEach((line) => {
+    if (y > 790) { doc.addPage(); y = 56; }
+    doc.text(line, 50, y);
+    y += 16;
+  });
+  return { blob: doc.output('blob'), filename: f.name.replace(/\.[^.]+$/, '') + '.pdf', meta: 'Text converted to PDF (images/formatting not kept)' };
+}
