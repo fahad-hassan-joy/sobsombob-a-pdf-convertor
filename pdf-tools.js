@@ -277,3 +277,16 @@ async function processPdfToJpg(files) {
     const canvas = document.createElement('canvas');
     canvas.width = vp.width;
     canvas.height = vp.height;
+const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    blobs.push(await new Promise((res) => canvas.toBlob(res, 'image/jpeg', 0.92)));
+  }
+  if (blobs.length === 1) {
+    return { blob: blobs[0], filename: `${base}-page-1.jpg`, meta: '1 page exported' };
+  }
+  const zip = new JSZip();
+  blobs.forEach((b, i) => zip.file(`${base}-page-${i + 1}.jpg`, b));
+  return { blob: await zip.generateAsync({ type: 'blob' }), filename: `${base}-jpg.zip`, meta: `${blobs.length} pages exported (ZIP)` };
+}
