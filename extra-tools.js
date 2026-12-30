@@ -199,3 +199,6 @@ async function processGeneralTool(tool, files) {
   setProgress(20, 'Working...');
   return EXTRA[tool.id](files);
 }
+const field = (id, label, type = 'text') => `<label class="mb-3 block text-sm font-semibold">${label}${type === 'area'
+  ? `<textarea id="${id}" rows="4" class="input"></textarea>` : `<input id="${id}" type="${type}" class="input">`}</label>`;
+// commit: feat(extra-tools): add extra options
