@@ -174,3 +174,12 @@ const [x1, y1, x2, y2] = vp.convertToViewportRectangle([x, y - h * 0.3, x + it.w
     }
     return { blob: pdfBlob(await doc.save()), filename: 'filled-' + f.name, meta: 'Form filled' };
   },
+
+  async 'ai-summarizer'([f]) {
+    let text = '';
+    if (/\.pdf$/i.test(f.name)) {
+      const pdf = await openPdf(f);
+      for (let i = 1; i <= pdf.numPages; i++) text += (await (await pdf.getPage(i)).getTextContent()).items.map((x) => x.str).join(' ') + ' ';
+    } else text = await f.text();
+    const words = (s) => s.toLowerCase().match(/[\p{L}\p{M}]{4,}/gu) || [];
+    const freq = {};
