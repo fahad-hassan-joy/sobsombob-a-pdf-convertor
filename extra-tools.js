@@ -124,3 +124,8 @@ try {
     } finally { await worker.terminate(); }
     return textResult(text, baseName(f) + '-ocr.txt');
   },
+
+  async 'unlock-pdf'([f]) {
+    const pdf = await openPdf(f, val('passInput'));
+    return { blob: await rasterPdf(pdf), filename: 'unlocked-' + f.name, meta: 'Password removed (pages are now images)' };
+  },
