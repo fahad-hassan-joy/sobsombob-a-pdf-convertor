@@ -263,3 +263,17 @@ async function loadPdfJs() {
   }
   return pdfjsLib;
 }
+
+async function processPdfToJpg(files) {
+  const lib = await loadPdfJs();
+  const f = files[0];
+  const base = f.name.replace(/\.pdf$/i, '');
+  const pdf = await lib.getDocument({ data: await f.arrayBuffer() }).promise;
+  const blobs = [];
+  for (let i = 1; i <= pdf.numPages; i++) {
+    setProgress(10 + Math.round((i / pdf.numPages) * 80), `Rendering page ${i} of ${pdf.numPages}...`);
+    const page = await pdf.getPage(i);
+    const vp = page.getViewport({ scale: 2 });
+    const canvas = document.createElement('canvas');
+    canvas.width = vp.width;
+    canvas.height = vp.height;
