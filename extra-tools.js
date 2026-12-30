@@ -62,3 +62,6 @@ frame.style.cssText = 'position:fixed;left:-9999px;width:794px;height:1123px';
       if (y) out.addPage();
       out.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', 0, -y, 595, h);
     }
+return out.output('blob');
+  } finally { frame.remove(); }
+}
