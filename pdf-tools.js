@@ -342,3 +342,22 @@ try { await document.fonts.ready; } catch (e) {}
     host.remove();
   }
 }
+
+async function processWordToPdf(files) {
+  const f = files[0];
+  if (/\.docx$/i.test(f.name)) return await renderDocxToPdf(f);
+  setProgress(25, `Reading ${f.name}...`);
+  let text;
+  if (/\.(txt|rtf)$/i.test(f.name)) {
+    text = await f.text();
+  } else {
+    throw new Error('Only .docx and .txt are supported (old .doc is not).');
+  }
+  setProgress(60, 'Building PDF...');
+  if (/[^\u0000-\u00ff\u2010-\u2022]/.test(text)) {
+    try { await document.fonts.load('16px "Noto Sans Bengali"'); } catch (e) {}
+    const W = 1190, H = 1684, pad = 100, lh = 40;
+    const font = '24px "Noto Sans Bengali", "Noto Sans", sans-serif';
+    const wrap = document.createElement('canvas').getContext('2d');
+    wrap.font = font;
+    const rows = [];
