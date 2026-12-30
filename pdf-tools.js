@@ -242,3 +242,14 @@ async function processCropPdf(files) {
   const pages = pdfDoc.getPages();
   pages.forEach((p) => {
     const box = p.getMediaBox();
+if (box.width > 2 * m + 10 && box.height > 2 * m + 10) {
+      p.setCropBox(box.x + m, box.y + m, box.width - 2 * m, box.height - 2 * m);
+    }
+  });
+  const out = await pdfDoc.save();
+  return {
+    blob: new Blob([out], { type: 'application/pdf' }),
+    filename: `sob-sombob-cropped-${f.name}`,
+    meta: `Cropped ${mm}mm from ${pages.length} page(s)`,
+  };
+}
