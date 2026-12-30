@@ -1,5 +1,5 @@
 # 📄 Sob Sombob
-🔗 **Live demo:** https://USERNAME.github.io/sob-sombob/
+🔗 **Live demo:** (https://fahad-hassan-joy.github.io/sobsombob-a-pdf-convertor/)
 A collection of PDF and document tools that runs in the browser. There is no backend: files are processed on your own device. 🔒
 
 ## ✨ Features
