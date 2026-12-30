@@ -96,3 +96,73 @@ async function handleProcessAction() {
     dom.processActionBtn.disabled = false;
   }
 }
+function bindEvents() {
+  dom.brandHomeBtn.addEventListener('click', closeToolWorkspace);
+  dom.backToGridBtn.addEventListener('click', closeToolWorkspace);
+
+  document.querySelectorAll('[data-quick-tool]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-quick-tool');
+      openToolWorkspace(targetId);
+    });
+  });
+
+  dom.toolSearchInput.addEventListener('input', (e) => {
+    state.searchQuery = e.target.value || '';
+    renderToolsGrid();
+  });
+
+  dom.resetFiltersBtn.addEventListener('click', () => {
+    state.activeCategory = 'all';
+    state.searchQuery = '';
+    dom.toolSearchInput.value = '';
+    renderCategoryPills();
+    renderToolsGrid();
+  });
+
+  dom.dropZone.addEventListener('click', () => dom.fileInput.click());
+  dom.dropZone.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      dom.fileInput.click();
+    }
+  });
+  dom.addMoreFilesBtn.addEventListener('click', () => dom.fileInput.click());
+  dom.clearAllFilesBtn.addEventListener('click', clearAllFiles);
+
+  dom.fileInput.addEventListener('change', (e) => {
+    if (e.target.files && e.target.files.length > 0) {
+      addFilesToState(e.target.files);
+      e.target.value = '';
+    }
+  });
+
+  ['dragenter', 'dragover'].forEach((eventName) => {
+    dom.dropZone.addEventListener(eventName, (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dom.dropZone.classList.add('dropzone-active');
+    });
+  });
+
+  ['dragleave', 'drop'].forEach((eventName) => {
+    dom.dropZone.addEventListener(eventName, (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      dom.dropZone.classList.remove('dropzone-active');
+    });
+  });
+
+  dom.dropZone.addEventListener('drop', (e) => {
+    const dt = e.dataTransfer;
+    if (dt && dt.files && dt.files.length > 0) {
+      addFilesToState(dt.files);
+    }
+  });
+
+  dom.processActionBtn.addEventListener('click', handleProcessAction);
+}
+
+renderCategoryPills();
+renderToolsGrid();
+bindEvents();
