@@ -57,3 +57,19 @@ dom.visibleToolsCount.textContent = String(filtered.length);
   dom.toolsGrid.innerHTML = filtered.map((tool) => {
     const isDirectPdf = REAL_PDF_TOOLS.has(tool.id);
     return `
+<button
+        type="button"
+        data-tool-id="${tool.id}"
+        class="tool-card group flex flex-col items-start rounded-2xl p-5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1e3a8a]"
+      >
+        <div class="mb-4 flex w-full items-center justify-between">
+          <div
+            class="flex h-11 w-11 items-center justify-center rounded-xl text-white shadow-xs transition-transform duration-300 group-hover:scale-105"
+            style="background-color: ${tool.accent};"
+          >
+            ${getToolIconSvg(tool.id)}
+          </div>
+          <span class="rounded-md bg-slate-100 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-slate-600">
+            ${isDirectPdf ? 'Live PDF' : tool.category}
+          </span>
+        </div>
