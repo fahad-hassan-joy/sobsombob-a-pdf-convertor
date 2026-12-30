@@ -163,3 +163,14 @@ const [x1, y1, x2, y2] = vp.convertToViewportRectangle([x, y - h * 0.3, x + it.w
     page.drawText(text, { x: 40, y: page.getHeight() - 40, size: 14 });
     return { blob: pdfBlob(await doc.save()), filename: 'edited-' + f.name, meta: 'Text added at top left' };
   },
+
+  async 'pdf-forms'([f]) {
+    const doc = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+    const form = doc.getForm(), input = val('formInput');
+    if (!input) return textResult(form.getFields().map((x) => x.getName() + '=').join('\n') || 'No form fields found.', 'form-fields.txt');
+    for (const line of input.split('\n')) {
+      const [key, ...rest] = line.split('=');
+      if (key.trim()) form.getTextField(key.trim()).setText(rest.join('='));
+    }
+    return { blob: pdfBlob(await doc.save()), filename: 'filled-' + f.name, meta: 'Form filled' };
+  },
