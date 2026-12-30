@@ -264,3 +264,20 @@ if (toolId === 'crop-pdf') {
     `;
     return;
   }
+if (toolId === 'jpg-to-pdf') {
+    dom.toolOptionsContainer.innerHTML = `
+      <div>
+        <label for="imgPageFitSelect" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+          Page Sizing Mode
+        </label>
+        <select
+          id="imgPageFitSelect"
+          class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-[#1e3a8a] focus:outline-none"
+        >
+          <option value="fit" selected>Match Image Dimensions (Best Quality)</option>
+          <option value="a4">Fit Inside A4 Portrait Page</option>
+        </select>
+      </div>
+    `;
+    return;
+  }
