@@ -87,3 +87,12 @@ function resetProgress() {
   dom.progressBarFill.style.width = '0%';
   dom.progressPercentText.textContent = '0%';
 }
+
+function publishDownload(blob, filename, metaText) {
+  if (state.lastObjectUrl) {
+    URL.revokeObjectURL(state.lastObjectUrl);
+  }
+  const url = URL.createObjectURL(blob);
+  state.lastObjectUrl = url;
+
+  dom.resultFileName.textContent = filename;
