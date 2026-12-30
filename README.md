@@ -1,47 +1,50 @@
-# 📄 Sob Sombob — All-in-One PDF & File Utility
+# 📄 Sob Sombob
 
-> **Simple solution to all tasks — No file size limit enforced**  
-> Client-side PDF & document studio split into clean modular files (`index.html`, `style.css`, and `app.js`).
+A collection of PDF and document tools that runs in the browser. There is no backend: files are processed on your own device. 🔒
 
----
+## ✨ Features
 
-## ✨ Highlights
+- 🗂️ **Organize:** merge, split, organize, rotate, crop, compare, repair and compress PDF
+- 📥 **Convert to PDF:** JPG, scan images, Word, Excel and HTML
+- 📤 **Convert from PDF:** Word, Excel, PowerPoint, JPG and Markdown
+- ✏️ **Edit:** add text, watermark, page numbers, signature and form filling
+- 🛡️ **Security:** protect, unlock and redact PDF
+- 🔍 **Extras:** OCR (English and Bangla) and text summarizer
 
-* ♾️ **Unlimited File Size:** Add large or small files via drag-and-drop or file picker without size rejections (with a memory warning above 250 MB).
-* 🧩 **31 Tools Catalog:** Filterable by `All`, `Organize`, `Optimize`, `Convert`, `Edit`, and `Security`, plus instant search.
-* ⚙️ **Live Client-Side PDF Engine:** Uses `pdf-lib`, `jsPDF`, `pdf.js`, `JSZip`, `docx-preview`, `html2canvas`, and `mammoth` directly in the browser.
-* 🗂️ **Reorderable Queue:** Move files up/down (`↑` / `↓`), add more, remove individual files, or clear the batch.
-* 🎨 **Silver, Cobalt & Gold UI:** Built with Tailwind CSS and custom animations.
+## 🚀 Getting started
 
----
+```bash
+git clone https://github.com/USERNAME/sob-sombob.git
+cd sob-sombob
+```
 
-## 🛠️ Tools Included
+Open `index.html` in your browser. 🌐 An internet connection is needed to load the libraries from CDN.
 
-### Live Client-Side Tools
-* 📎 **Merge PDF** — Combine 2+ PDFs in custom order
-* ✂️ **Split PDF** — Extract 1-based page ranges or single pages
-* 🗜️ **Compress PDF** & 🔧 **Repair PDF** — Rebuild/optimize PDF object streams
-* 🔄 **Rotate PDF** — Rotate pages by `90°`, `180°`, or `270°`
-* 💧 **Watermark** — Stamp diagonal text watermarks with adjustable opacity
-* 🔢 **Page numbers** — Add sequential labels (`bottom-center`, `bottom-right`, `top-right`)
-* 🖼️ **JPG to PDF** & 📷 **Scan to PDF** — Embed images matching dimensions or fit to A4
-* 📄 **PDF to JPG** — Render pages to JPG or download a `.zip` bundle
-* 📝 **PDF to Word** & 🗒️ **PDF to Markdown** — Extract selectable PDF text to `.doc` or `.md`
-* 📘 **Word to PDF** — Convert `.docx` (layout preserved) or `.txt`/`.rtf` (including Bangla support)
-* 🗃️ **Organize PDF** — Reorder, reverse, duplicate, or filter pages
-* 🔍 **Compare PDF** — Compare 2 PDFs and export a text diff report
-* ✍️ **Sign PDF** — Stamp signature text on first, last, or all pages
-* 📐 **Crop PDF** — Trim margins in millimeters
+## 📁 Project structure
 
-### Catalog / Disabled Placeholders
-`PDF to PowerPoint`, `PDF to Excel`, `PowerPoint to PDF`, `Excel to PDF`, `Edit PDF`, `HTML to PDF`, `Unlock PDF`, `Protect PDF`, `PDF to PDF/A`, `OCR PDF`, `Redact PDF`, `PDF Forms`, `AI Summarizer`, and `Translate PDF` appear in the grid and are disabled in the workspace until implemented.
+```
+sob-sombob/
+├── index.html
+├── css/
+│   └── style.css
+└── js/
+    ├── catalog.js      # tool list and app state
+    ├── utils.js        # helper functions
+    ├── ui.js           # tool grid, workspace and file list
+    ├── pdf-tools.js    # core PDF tools
+    ├── extra-tools.js  # Office, OCR and security tools
+    └── app.js          # run button and events
+```
 
----
+## 🧰 Built with
 
-## 📁 Project Structure
+HTML, CSS, JavaScript, Tailwind CSS, pdf-lib, jsPDF, PDF.js, SheetJS, PptxGenJS, Tesseract.js, docx-preview, html2canvas and JSZip.
 
-```text
-.
-├── index.html   # Layout, CDN libraries, Tailwind config, header/grid/workspace views
-├── style.css    # Silver/cobalt/gold theme, animations, dropzone pulse, scrollbar
-└── app.js       # 31-tool catalog, file queue, PDF/DOCX processing, download manager
+## ⚠️ Limitations
+
+- Watermark, signature and add-text tools support English text only.
+- Unlock, protect and redact turn pages into images, so text can no longer be selected.
+- The password protection is weak. Do not rely on it for sensitive files.
+- Always check redacted files before sharing. Redaction does not work on scanned pages.
+- The summarizer picks important sentences. It is not an AI model.
+- PowerPoint to PDF, translation and PDF/A are not available yet.
