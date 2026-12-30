@@ -186,3 +186,10 @@ let x = (width - textWidth) / 2;
       color: rgb(0.85, 0.46, 0.02),
     });
   });
+const outBytes = await pdfDoc.save();
+  return {
+    blob: new Blob([outBytes], { type: 'application/pdf' }),
+    filename: `sob-sombob-numbered-${sourceFile.name.replace(/\.pdf$/i, '')}.pdf`,
+    meta: `Added page numbers (${pages.length} pages)`,
+  };
+}
