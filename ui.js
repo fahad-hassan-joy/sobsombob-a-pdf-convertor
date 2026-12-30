@@ -327,3 +327,11 @@ function openToolWorkspace(toolId) {
   if (!isDirectPdf) {
     showBanner('warn', 'Coming soon: this tool is not built yet, so it is disabled instead of producing a fake file.');
   }
+dom.gridView.classList.add('hidden');
+  dom.workspaceView.classList.remove('hidden');
+  dom.workspaceView.classList.remove('animate-view-enter');
+  void dom.workspaceView.offsetWidth;
+  dom.workspaceView.classList.add('animate-view-enter');
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
