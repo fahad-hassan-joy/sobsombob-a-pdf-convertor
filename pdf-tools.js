@@ -450,3 +450,16 @@ const [a, b] = docs;
   lines.push(diff.length ? 'Differences:' : 'No text differences found.', ...diff.map((d) => '  - ' + d));
   return { blob: new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' }), filename: 'sob-sombob-compare-report.txt', meta: diff.length ? `${diff.length} page(s) differ` : 'Identical text' };
 }
+
+async function processSignPdf(files) {
+  const { PDFDocument, rgb, StandardFonts } = PDFLib;
+  const f = files[0];
+  const name = ((document.getElementById('signTextInput') || {}).value || '').trim();
+  if (!name) throw new Error('Please type your signature text.');
+  const which = (document.getElementById('signPageSelect') || {}).value || 'last';
+  const pos = (document.getElementById('signPosSelect') || {}).value || 'right';
+  const pdfDoc = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true });
+  const font = await pdfDoc.embedFont(StandardFonts.TimesRomanItalic);
+  const pages = pdfDoc.getPages();
+  const targets = which === 'all' ? pages : [which === 'first' ? pages[0] : pages[pages.length - 1]];
+  targets.forEach((page) => {
