@@ -411,3 +411,14 @@ function parsePageList(str, total, allowDescending) {
   });
   return out;
 }
+add process organize pdf
+async function processOrganizePdf(files) {
+  const { PDFDocument } = PDFLib;
+  const f = files[0];
+  const src = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true });
+  const idx = parsePageList((document.getElementById('orderInput') || {}).value, src.getPageCount(), true);
+  setProgress(60, 'Reordering pages...');
+  const out = await PDFDocument.create();
+  (await out.copyPages(src, idx)).forEach((p) => out.addPage(p));
+  return { blob: new Blob([await out.save()], { type: 'application/pdf' }), filename: `sob-sombob-organized-${f.name}`, meta: `${idx.length} page(s) in new order` };
+}
