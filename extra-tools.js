@@ -72,3 +72,7 @@ const EXTRA = {
     const css = '<meta charset="utf-8"><style>body{font:12px sans-serif;padding:24px}table{border-collapse:collapse}td{border:1px solid #999;padding:3px 6px}</style>';
     return { blob: await htmlToPdf(css + body), filename: baseName(f) + '.pdf', meta: `${wb.SheetNames.length} sheet(s)` };
   },
+
+  async 'html-to-pdf'([f]) {
+    return { blob: await htmlToPdf(await f.text()), filename: baseName(f) + '.pdf', meta: 'HTML converted' };
+  },
