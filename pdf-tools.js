@@ -78,3 +78,13 @@ async function processJpgToPdf(files) {
     setProgress(15 + Math.round(((i + 0.5) / files.length) * 70), `Embedding image ${i + 1} of ${files.length}...`);
     const bytes = await file.arrayBuffer();
     const embeddedImage = await embedAnyImage(pdfDoc, file, bytes);
+const imgDims = embeddedImage.scale(1);
+    if (mode === 'a4') {
+      const page = pdfDoc.addPage([595.28, 841.89]);
+      const margin = 36;
+      const maxW = page.getWidth() - margin * 2;
+      const maxH = page.getHeight() - margin * 2;
+      const scale = Math.min(maxW / imgDims.width, maxH / imgDims.height);
+      const drawW = imgDims.width * scale;
+      const drawH = imgDims.height * scale;
+      const x = (page.getWidth() - drawW) / 2;
