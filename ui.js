@@ -298,3 +298,32 @@ dom.toolOptionsContainer.innerHTML = `
     </div>
   `;
 }
+
+function openToolWorkspace(toolId) {
+  const tool = TOOLS.find((t) => t.id === toolId);
+  if (!tool) return;
+
+  state.currentTool = tool;
+  state.selectedFiles = [];
+  dom.fileInput.value = '';
+  dom.fileInput.accept = tool.accept || '*/*';
+  dom.acceptedFormatsText.textContent = tool.accept || 'Any file format';
+
+  dom.workspaceIconBadge.style.backgroundColor = tool.accent;
+  dom.workspaceIconBadge.innerHTML = getToolIconSvg(tool.id, 'h-5 w-5');
+  dom.workspaceTitle.textContent = tool.name;
+  dom.workspaceSubtitle.textContent = tool.desc;
+
+  const isDirectPdf = REAL_PDF_TOOLS.has(tool.id);
+  dom.engineModePill.textContent = isDirectPdf ? 'pdf-lib Client Engine' : 'Sob Sombob Studio';
+  dom.processActionLabel.textContent = `${tool.name} — Run Now`;
+
+  renderToolOptions(tool.id);
+  renderFileList();
+  resetProgress();
+  hideBanner();
+  hideDownloadBox();
+  dom.processActionBtn.disabled = !isDirectPdf;
+  if (!isDirectPdf) {
+    showBanner('warn', 'Coming soon: this tool is not built yet, so it is disabled instead of producing a fake file.');
+  }
