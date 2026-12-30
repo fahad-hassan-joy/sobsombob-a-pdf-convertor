@@ -76,10 +76,20 @@ const EXTRA = {
   async 'html-to-pdf'([f]) {
     return { blob: await htmlToPdf(await f.text()), filename: baseName(f) + '.pdf', meta: 'HTML converted' };
   },
-add pdf to excel tool
+
   async 'pdf-to-excel'([f]) {
     const pdf = await openPdf(f), wb = XLSX.utils.book_new();
     for (let i = 1; i <= pdf.numPages; i++) {
       const rows = (await pageLines(await pdf.getPage(i))).map((line) => {
         const cells = []; let end = -Infinity;
         for (const it of line) {
+if (it.transform[4] - end > 8) cells.push(it.str);
+          else cells[cells.length - 1] += ' ' + it.str;
+          end = it.transform[4] + it.width;
+        }
+        return cells;
+      });
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(rows), `Page ${i}`);
+    }
+    return { blob: new Blob([XLSX.write(wb, { type: 'array', bookType: 'xlsx' })]), filename: baseName(f) + '.xlsx', meta: `${pdf.numPages} sheet(s)` };
+  },
