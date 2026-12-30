@@ -88,3 +88,19 @@ const imgDims = embeddedImage.scale(1);
       const drawW = imgDims.width * scale;
       const drawH = imgDims.height * scale;
       const x = (page.getWidth() - drawW) / 2;
+const y = (page.getHeight() - drawH) / 2;
+      page.drawImage(embeddedImage, { x, y, width: drawW, height: drawH });
+    } else {
+      const page = pdfDoc.addPage([imgDims.width, imgDims.height]);
+      page.drawImage(embeddedImage, { x: 0, y: 0, width: imgDims.width, height: imgDims.height });
+    }
+  }
+
+  setProgress(92, 'Generating PDF document...');
+  const outBytes = await pdfDoc.save();
+  return {
+    blob: new Blob([outBytes], { type: 'application/pdf' }),
+    filename: 'sob-sombob-images.pdf',
+    meta: `Converted ${files.length} image(s) into PDF`,
+  };
+}
