@@ -30,9 +30,18 @@ const y = Math.round(it.transform[5] / 4);
   }
   return [...rows].sort((a, b) => b[0] - a[0]).map(([, r]) => r.sort((a, b) => a.transform[4] - b.transform[4]));
 }
-add raster pdf
+
 async function rasterPdf(pdf, extra = {}, paint) {
   let out;
   for (let i = 1; i <= pdf.numPages; i++) {
     setProgress(10 + (i / pdf.numPages) * 85, `Page ${i} / ${pdf.numPages}`);
     const page = await pdf.getPage(i);
+const { canvas, viewport } = await renderPage(page);
+    if (paint) await paint(page, canvas.getContext('2d'), viewport);
+    const w = viewport.width / 2, h = viewport.height / 2, o = w > h ? 'l' : 'p';
+    if (!out) out = new jspdf.jsPDF({ unit: 'pt', format: [w, h], orientation: o, ...extra });
+    else out.addPage([w, h], o);
+    out.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', 0, 0, w, h);
+  }
+  return out.output('blob');
+}
