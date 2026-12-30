@@ -222,3 +222,12 @@ async function processResavePdf(tool, files) {
   setProgress(70, 'Rebuilding PDF structure...');
   const out = await pdfDoc.save({ useObjectStreams: true });
   const isCompress = tool.id === 'compress-pdf';
+if (isCompress && out.length >= f.size) {
+    return { blob: new Blob([bytes], { type: 'application/pdf' }), filename: f.name, meta: 'Already optimized, no size reduction possible' };
+  }
+  return {
+    blob: new Blob([out], { type: 'application/pdf' }),
+    filename: `sob-sombob-${isCompress ? 'compressed' : 'repaired'}-${f.name}`,
+    meta: isCompress ? `${formatBytes(f.size)} → ${formatBytes(out.length)}` : `Rebuilt ${pdfDoc.getPageCount()} page(s)`,
+  };
+}
