@@ -14,3 +14,16 @@ function renderCategoryPills() {
         data-category="${cat.id}"
         class="category-pill rounded-full border px-4 py-1.5 text-xs font-bold tracking-wide transition sm:text-sm ${activeClasses}"
       >
+${escapeHtml(cat.label)}
+      </button>
+    `;
+  }).join('');
+
+  dom.categoryPills.querySelectorAll('.category-pill').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.activeCategory = btn.getAttribute('data-category');
+      renderCategoryPills();
+      renderToolsGrid();
+    });
+  });
+}
