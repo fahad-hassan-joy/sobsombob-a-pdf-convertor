@@ -104,3 +104,15 @@ const y = (page.getHeight() - drawH) / 2;
     meta: `Converted ${files.length} image(s) into PDF`,
   };
 }
+
+async function processWatermarkPdf(files) {
+  const { PDFDocument, rgb, degrees, StandardFonts } = PDFLib;
+  const sourceFile = files[0];
+  const textInput = document.getElementById('watermarkTextInput');
+  const opacitySelect = document.getElementById('watermarkOpacitySelect');
+
+  const wmText = (textInput && textInput.value.trim()) ? textInput.value.trim() : 'SOB SOMBob';
+  const opacity = opacitySelect ? parseFloat(opacitySelect.value) || 0.22 : 0.22;
+
+  setProgress(25, `Reading ${sourceFile.name}...`);
+  const bytes = await sourceFile.arrayBuffer();
