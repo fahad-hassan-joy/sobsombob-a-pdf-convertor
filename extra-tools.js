@@ -145,3 +145,11 @@ try {
       for (const it of (await page.getTextContent()).items) {
         if (!words.some((w) => it.str.toLowerCase().includes(w))) continue;
         const [, , , , x, y] = it.transform, h = it.height || 12;
+const [x1, y1, x2, y2] = vp.convertToViewportRectangle([x, y - h * 0.3, x + it.width, y + h]);
+        ctx.fillRect(Math.min(x1, x2), Math.min(y1, y2), Math.abs(x2 - x1), Math.abs(y2 - y1));
+        hits++;
+      }
+    });
+    if (!hits) throw new Error('No matching text found. Nothing was redacted.');
+    return { blob, filename: 'redacted-' + f.name, meta: `${hits} text block(s) hidden; check every page` };
+  },
