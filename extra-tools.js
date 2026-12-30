@@ -136,3 +136,12 @@ try {
     const blob = await rasterPdf(await openPdf(f), { encryption: { userPassword: p, ownerPassword: p, userPermissions: ['print'] } });
     return { blob, filename: 'protected-' + f.name, meta: 'Basic password lock, not for highly sensitive files' };
   },
+
+  async 'redact-pdf'([f]) {
+    const words = val('redactInput').toLowerCase().split(',').map((w) => w.trim()).filter(Boolean);
+    if (!words.length) throw new Error('Type the words to hide.');
+    let hits = 0;
+    const blob = await rasterPdf(await openPdf(f), {}, async (page, ctx, vp) => {
+      for (const it of (await page.getTextContent()).items) {
+        if (!words.some((w) => it.str.toLowerCase().includes(w))) continue;
+        const [, , , , x, y] = it.transform, h = it.height || 12;
