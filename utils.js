@@ -96,3 +96,8 @@ function publishDownload(blob, filename, metaText) {
   state.lastObjectUrl = url;
 
   dom.resultFileName.textContent = filename;
+dom.resultFileMeta.textContent = `${metaText} • ${formatBytes(blob.size)}`;
+  dom.downloadResultLink.href = url;
+  dom.downloadResultLink.download = filename;
+  dom.downloadResultBox.classList.remove('hidden');
+}
