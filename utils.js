@@ -66,3 +66,8 @@ function showBanner(type, message) {
 
   dom.feedbackBanner.textContent = message;
 }
+
+function hideBanner() {
+  dom.feedbackBanner.classList.add('hidden');
+  dom.feedbackBanner.textContent = '';
+}
