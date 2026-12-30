@@ -402,3 +402,32 @@ function renderFileList() {
     `;
     return;
   }
+dom.fileListContainer.innerHTML = state.selectedFiles.map((file, idx) => `
+    <div class="flex items-center justify-between gap-3 rounded-xl border border-slate-200/90 bg-white px-3.5 py-2.5 shadow-2xs transition hover:border-slate-300">
+      <div class="flex min-w-0 items-center gap-3">
+        <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#1e3a8a]/10 text-xs font-extrabold text-[#1e3a8a]">
+          ${idx + 1}
+        </span>
+        <div class="min-w-0">
+          <p class="truncate text-sm font-semibold text-slate-800" title="${escapeHtml(file.name)}">
+            ${escapeHtml(file.name)}
+          </p>
+          <p class="text-[11px] font-medium text-slate-500">
+            ${formatBytes(file.size || 0)} • ${escapeHtml(file.type || 'file')}
+          </p>
+        </div>
+      </div>
+      <div class="flex shrink-0 items-center gap-1">
+        <button type="button" data-move="-1" data-idx="${idx}" aria-label="Move up" class="rounded-lg px-2 py-1 text-xs font-bold text-slate-500 hover:bg-slate-100">&uarr;</button>
+        <button type="button" data-move="1" data-idx="${idx}" aria-label="Move down" class="rounded-lg px-2 py-1 text-xs font-bold text-slate-500 hover:bg-slate-100">&darr;</button>
+        <button
+          type="button"
+          data-remove-index="${idx}"
+          aria-label="Remove ${escapeHtml(file.name)}"
+          class="shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold text-slate-500 transition hover:bg-red-50 hover:text-red-600"
+        >
+          Remove
+        </button>
+      </div>
+    </div>
+  `).join('');
