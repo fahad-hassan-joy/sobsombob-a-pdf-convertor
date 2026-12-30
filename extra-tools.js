@@ -100,3 +100,10 @@ if (it.transform[4] - end > 8) cells.push(it.str);
       setProgress((i / pdf.numPages) * 90, `Slide ${i}`);
       const { canvas } = await renderPage(await pdf.getPage(i));
       if (i === 1) {
+deck.defineLayout({ name: 'PDF', width: 10, height: (10 * canvas.height) / canvas.width });
+        deck.layout = 'PDF';
+      }
+      deck.addSlide().addImage({ data: canvas.toDataURL('image/jpeg', 0.9), x: 0, y: 0, w: '100%', h: '100%' });
+    }
+    return { blob: await deck.write({ outputType: 'blob' }), filename: baseName(f) + '.pptx', meta: `${pdf.numPages} slide(s), as images` };
+  },
