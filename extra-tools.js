@@ -193,3 +193,9 @@ const [x1, y1, x2, y2] = vp.convertToViewportRectangle([x, y - h * 0.3, x + it.w
 };
 Object.keys(EXTRA).forEach((id) => REAL_PDF_TOOLS.add(id));
 TOOLS.find((t) => t.id === 'ai-summarizer').name = 'Summarizer';
+
+async function processGeneralTool(tool, files) {
+  if (!EXTRA[tool.id]) throw new Error('This tool is not available yet.');
+  setProgress(20, 'Working...');
+  return EXTRA[tool.id](files);
+}
