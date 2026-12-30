@@ -67,3 +67,15 @@ const state = {
   selectedFiles: [],
   lastObjectUrl: null,
 };
+
+const dom = {
+  gridView: document.getElementById('gridView'),
+  workspaceView: document.getElementById('workspaceView'),
+  categoryPills: document.getElementById('categoryPills'),
+  toolsGrid: document.getElementById('toolsGrid'),
+  toolSearchInput: document.getElementById('toolSearchInput'),
+  visibleToolsCount: document.getElementById('visibleToolsCount'),
+  resetFiltersBtn: document.getElementById('resetFiltersBtn'),
+  emptySearchState: document.getElementById('emptySearchState'),
+  brandHomeBtn: document.getElementById('brandHomeBtn'),
+  backToGridBtn: document.getElementById('backToGridBtn'),
