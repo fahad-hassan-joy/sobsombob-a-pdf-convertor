@@ -253,3 +253,13 @@ if (box.width > 2 * m + 10 && box.height > 2 * m + 10) {
     meta: `Cropped ${mm}mm from ${pages.length} page(s)`,
   };
 }
+
+async function loadPdfJs() {
+  if (!window._pdfjsReady) {
+    const url = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    const code = await (await fetch(url)).text();
+    pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([code], { type: 'text/javascript' }));
+    window._pdfjsReady = true;
+  }
+  return pdfjsLib;
+}
