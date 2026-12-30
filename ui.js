@@ -27,3 +27,16 @@ ${escapeHtml(cat.label)}
     });
   });
 }
+
+function renderToolsGrid() {
+  const query = state.searchQuery.trim().toLowerCase();
+
+  const filtered = TOOLS.filter((tool) => {
+    const matchesCategory = state.activeCategory === 'all' || tool.category === state.activeCategory;
+    const matchesQuery =
+      !query ||
+      tool.name.toLowerCase().includes(query) ||
+      tool.desc.toLowerCase().includes(query) ||
+      tool.category.toLowerCase().includes(query);
+    return matchesCategory && matchesQuery;
+  });
