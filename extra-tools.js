@@ -63,3 +63,12 @@ frame.style.cssText = 'position:fixed;left:-9999px;width:794px;height:1123px';
 return out.output('blob');
   } finally { frame.remove(); }
 }
+
+const EXTRA = {
+  // commit: feat(extra-tools): add excel to pdf tool
+  async 'excel-to-pdf'([f]) {
+    const wb = XLSX.read(await f.arrayBuffer());
+    const body = wb.SheetNames.map((n) => `<h3>${escapeHtml(n)}</h3>${XLSX.utils.sheet_to_html(wb.Sheets[n])}`).join('');
+    const css = '<meta charset="utf-8"><style>body{font:12px sans-serif;padding:24px}table{border-collapse:collapse}td{border:1px solid #999;padding:3px 6px}</style>';
+    return { blob: await htmlToPdf(css + body), filename: baseName(f) + '.pdf', meta: `${wb.SheetNames.length} sheet(s)` };
+  },
