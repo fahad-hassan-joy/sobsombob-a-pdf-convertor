@@ -116,3 +116,21 @@ function renderToolOptions(toolId) {
     `;
     return;
   }
+if (toolId === 'rotate-pdf') {
+    dom.toolOptionsContainer.innerHTML = `
+      <div>
+        <label for="rotateAngleSelect" class="mb-1.5 block text-xs font-bold uppercase tracking-wider text-slate-700">
+          Rotation Angle (Clockwise)
+        </label>
+        <select
+          id="rotateAngleSelect"
+          class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-800 focus:border-[#1e3a8a] focus:outline-none focus:ring-2 focus:ring-[#1e3a8a]/20"
+        >
+          <option value="90" selected>90° Clockwise (ডানে ৯০°)</option>
+          <option value="180">180° Upside Down (১৮০°)</option>
+          <option value="270">270° / 90° Counter-Clockwise (বামে ৯০°)</option>
+        </select>
+      </div>
+    `;
+    return;
+  }
