@@ -93,3 +93,10 @@ if (it.transform[4] - end > 8) cells.push(it.str);
     }
     return { blob: new Blob([XLSX.write(wb, { type: 'array', bookType: 'xlsx' })]), filename: baseName(f) + '.xlsx', meta: `${pdf.numPages} sheet(s)` };
   },
+
+  async 'pdf-to-powerpoint'([f]) {
+    const pdf = await openPdf(f), deck = new PptxGenJS();
+    for (let i = 1; i <= pdf.numPages; i++) {
+      setProgress((i / pdf.numPages) * 90, `Slide ${i}`);
+      const { canvas } = await renderPage(await pdf.getPage(i));
+      if (i === 1) {
