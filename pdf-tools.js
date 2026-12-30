@@ -231,3 +231,14 @@ if (isCompress && out.length >= f.size) {
     meta: isCompress ? `${formatBytes(f.size)} → ${formatBytes(out.length)}` : `Rebuilt ${pdfDoc.getPageCount()} page(s)`,
   };
 }
+
+async function processCropPdf(files) {
+  const { PDFDocument } = PDFLib;
+  const f = files[0];
+  const mm = Math.max(0, parseFloat((document.getElementById('cropMarginInput') || {}).value) || 0);
+  const m = mm * 2.8346;
+  setProgress(30, `Reading ${f.name}...`);
+  const pdfDoc = await PDFDocument.load(await f.arrayBuffer(), { ignoreEncryption: true });
+  const pages = pdfDoc.getPages();
+  pages.forEach((p) => {
+    const box = p.getMediaBox();
