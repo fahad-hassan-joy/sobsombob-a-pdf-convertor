@@ -20,3 +20,9 @@
  <button id="backToGridBtn" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold mb-4">Back to all tools</button>
  <div class="mb-4 flex items-center gap-3"><div id="workspaceIconBadge" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white"></div>
   <div><h2 id="workspaceTitle" class="text-2xl font-bold"></h2><p id="workspaceSubtitle" class="text-sm text-slate-600"></p><span id="workspaceBadge"></span><span id="engineModePill" class="hidden"></span></div></div>
+
+ <div id="dropZone" role="button" tabindex="0" class="cursor-pointer rounded-2xl border-2 border-dashed border-slate-400 bg-white p-8 text-center"><p class="font-bold">Drop files here or click to choose</p><p id="acceptedFormatsText" class="text-xs text-slate-500"></p></div>
+ <input id="fileInput" type="file" multiple class="hidden">
+ <div class="my-3 flex flex-wrap items-center gap-2 text-sm"><span id="selectedFilesCount"></span><span id="totalBatchSizeBadge"></span><button id="addMoreFilesBtn" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold">Add files</button><button id="clearAllFilesBtn" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold">Clear all</button></div>
+ <p id="emptyFileListPlaceholder" class="text-sm text-slate-500">No files yet.</p>
+ <div id="fileListContainer" class="space-y-2"></div>
