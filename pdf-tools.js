@@ -312,3 +312,8 @@ if (!pages.join('').trim()) throw new Error('No selectable text found (scanned P
     '</body></html>';
   return { blob: new Blob(['\ufeff', html], { type: 'application/msword' }), filename: `${base}.doc`, meta: `${pages.length} page(s) to Word (text only)` };
 }
+const html = '<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"></head><body>' +
+    pages.map((p) => p.split('\n').map((l) => `<p>${escapeHtml(l)}</p>`).join('')).join('<br style="page-break-before:always">') +
+    '</body></html>';
+  return { blob: new Blob(['\ufeff', html], { type: 'application/msword' }), filename: `${base}.doc`, meta: `${pages.length} page(s) to Word (text only)` };
+}
