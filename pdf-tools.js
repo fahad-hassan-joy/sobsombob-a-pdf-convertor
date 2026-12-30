@@ -193,3 +193,16 @@ const outBytes = await pdfDoc.save();
     meta: `Added page numbers (${pages.length} pages)`,
   };
 }
+
+async function embedAnyImage(pdfDoc, file, bytes) {
+  const name = file.name.toLowerCase();
+  const mime = (file.type || '').toLowerCase();
+  try {
+    if (mime.includes('png') || name.endsWith('.png')) return await pdfDoc.embedPng(bytes);
+    if (mime.includes('jpeg') || mime.includes('jpg') || /\.jpe?g$/.test(name)) return await pdfDoc.embedJpg(bytes);
+  } catch (e) {}
+  const bmp = await createImageBitmap(file);
+  const canvas = document.createElement('canvas');
+  canvas.width = bmp.width;
+  canvas.height = bmp.height;
+  const ctx = canvas.getContext('2d');
