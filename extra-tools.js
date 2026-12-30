@@ -209,3 +209,9 @@ const EXTRA_OPTIONS = {
   'edit-pdf': field('editTextInput', 'Text to add') + field('editPageInput', 'Page number', 'number'),
   'pdf-forms': field('formInput', 'name=value, one per line (leave empty to list fields)', 'area'),
 };
+
+const originalOptions = renderToolOptions;
+renderToolOptions = (id) => {
+  if (EXTRA_OPTIONS[id] || EXTRA[id]) dom.toolOptionsContainer.innerHTML = EXTRA_OPTIONS[id] || '';
+  else originalOptions(id);
+};
