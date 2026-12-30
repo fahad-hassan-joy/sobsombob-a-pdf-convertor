@@ -24,3 +24,9 @@ async function pageLines(page) {
   const rows = new Map();
   for (const it of (await page.getTextContent()).items) {
     if (!it.str.trim()) continue;
+const y = Math.round(it.transform[5] / 4);
+    if (!rows.has(y)) rows.set(y, []);
+    rows.get(y).push(it);
+  }
+  return [...rows].sort((a, b) => b[0] - a[0]).map(([, r]) => r.sort((a, b) => a.transform[4] - b.transform[4]));
+}
