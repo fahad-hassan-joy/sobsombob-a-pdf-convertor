@@ -43,7 +43,7 @@ const { canvas, viewport } = await renderPage(page);
   }
   return out.output('blob');
 }
-add html to pdf
+
 async function htmlToPdf(html) {
   const frame = document.createElement('iframe');
   frame.sandbox = 'allow-same-origin';
