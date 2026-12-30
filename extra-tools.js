@@ -49,3 +49,16 @@ add html to pdf
 async function htmlToPdf(html) {
   const frame = document.createElement('iframe');
   frame.sandbox = 'allow-same-origin';
+frame.style.cssText = 'position:fixed;left:-9999px;width:794px;height:1123px';
+  const loaded = new Promise((r) => (frame.onload = r));
+  frame.srcdoc = html;
+  document.body.appendChild(frame);
+  try {
+    await loaded;
+    const canvas = await html2canvas(frame.contentDocument.body, { scale: 2, windowWidth: 794 });
+    const out = new jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+    const h = (canvas.height * 595) / canvas.width;
+    for (let y = 0; y < h - 1; y += 842) {
+      if (y) out.addPage();
+      out.addImage(canvas.toDataURL('image/jpeg', 0.9), 'JPEG', 0, -y, 595, h);
+    }
