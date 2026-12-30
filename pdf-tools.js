@@ -302,3 +302,13 @@ async function processPdfToText(tool, files) {
     const tc = await (await pdf.getPage(i)).getTextContent();
     pages.push(tc.items.map((it) => it.str + (it.hasEOL ? '\n' : ' ')).join('').trim());
   }
+if (!pages.join('').trim()) throw new Error('No selectable text found (scanned PDF? OCR is not available yet).');
+  if (tool.id === 'pdf-to-markdown') {
+    const md = pages.map((p, i) => `## Page ${i + 1}\n\n${p}`).join('\n\n---\n\n');
+    return { blob: new Blob([md], { type: 'text/markdown;charset=utf-8' }), filename: `${base}.md`, meta: `${pages.length} page(s) to Markdown` };
+  }
+  const html = '<html xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"></head><body>' +
+    pages.map((p) => p.split('\n').map((l) => `<p>${escapeHtml(l)}</p>`).join('')).join('<br style="page-break-before:always">') +
+    '</body></html>';
+  return { blob: new Blob(['\ufeff', html], { type: 'application/msword' }), filename: `${base}.doc`, meta: `${pages.length} page(s) to Word (text only)` };
+}
