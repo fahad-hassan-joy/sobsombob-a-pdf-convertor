@@ -212,3 +212,13 @@ ctx.fillStyle = '#fff';
   const jpgBlob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', 0.92));
   return await pdfDoc.embedJpg(await jpgBlob.arrayBuffer());
 }
+
+async function processResavePdf(tool, files) {
+  const { PDFDocument } = PDFLib;
+  const f = files[0];
+  setProgress(30, `Reading ${f.name}...`);
+  const bytes = await f.arrayBuffer();
+  const pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  setProgress(70, 'Rebuilding PDF structure...');
+  const out = await pdfDoc.save({ useObjectStreams: true });
+  const isCompress = tool.id === 'compress-pdf';
