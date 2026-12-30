@@ -411,7 +411,7 @@ function parsePageList(str, total, allowDescending) {
   });
   return out;
 }
-add process organize pdf
+
 async function processOrganizePdf(files) {
   const { PDFDocument } = PDFLib;
   const f = files[0];
@@ -422,3 +422,18 @@ async function processOrganizePdf(files) {
   (await out.copyPages(src, idx)).forEach((p) => out.addPage(p));
   return { blob: new Blob([await out.save()], { type: 'application/pdf' }), filename: `sob-sombob-organized-${f.name}`, meta: `${idx.length} page(s) in new order` };
 }
+
+async function processComparePdf(files) {
+  if (files.length !== 2) throw new Error('Please add exactly 2 PDF files to compare.');
+  const lib = await loadPdfJs();
+  const docs = [];
+  for (let i = 0; i < 2; i++) {
+    setProgress(20 + i * 30, `Reading ${files[i].name}...`);
+    const pdf = await lib.getDocument({ data: await files[i].arrayBuffer() }).promise;
+    const texts = [];
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const tc = await (await pdf.getPage(p)).getTextContent();
+      texts.push(tc.items.map((it) => it.str).join(' ').replace(/\s+/g, ' ').trim());
+    }
+    docs.push({ f: files[i], texts });
+  }
