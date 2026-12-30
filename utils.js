@@ -101,3 +101,7 @@ dom.resultFileMeta.textContent = `${metaText} • ${formatBytes(blob.size)}`;
   dom.downloadResultLink.download = filename;
   dom.downloadResultBox.classList.remove('hidden');
 }
+
+function hideDownloadBox() {
+  dom.downloadResultBox.classList.add('hidden');
+}
