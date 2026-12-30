@@ -153,3 +153,13 @@ const [x1, y1, x2, y2] = vp.convertToViewportRectangle([x, y - h * 0.3, x + it.w
     if (!hits) throw new Error('No matching text found. Nothing was redacted.');
     return { blob, filename: 'redacted-' + f.name, meta: `${hits} text block(s) hidden; check every page` };
   },
+
+  async 'edit-pdf'([f]) {
+    const text = val('editTextInput');
+    if (!text) throw new Error('Type the text to add (English letters only).');
+    const doc = await PDFLib.PDFDocument.load(await f.arrayBuffer());
+    const page = doc.getPages()[(Number(val('editPageInput')) || 1) - 1];
+    if (!page) throw new Error('That page does not exist.');
+    page.drawText(text, { x: 40, y: page.getHeight() - 40, size: 14 });
+    return { blob: pdfBlob(await doc.save()), filename: 'edited-' + f.name, meta: 'Text added at top left' };
+  },
