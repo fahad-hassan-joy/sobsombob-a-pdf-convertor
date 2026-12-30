@@ -183,3 +183,13 @@ const [x1, y1, x2, y2] = vp.convertToViewportRectangle([x, y - h * 0.3, x + it.w
     } else text = await f.text();
     const words = (s) => s.toLowerCase().match(/[\p{L}\p{M}]{4,}/gu) || [];
     const freq = {};
+ words(text).forEach((w) => (freq[w] = (freq[w] || 0) + 1));
+    const sentences = text.split(/(?<=[.!?।])\s+/).filter((s) => s.length > 30);
+    if (!sentences.length) throw new Error('No readable text. Try OCR PDF first.');
+    const score = (s) => words(s).reduce((n, w) => n + freq[w], 0) / (words(s).length + 5);
+    const top = new Set([...sentences].sort((a, b) => score(b) - score(a)).slice(0, 8));
+    return textResult(sentences.filter((s) => top.has(s)).map((s) => '• ' + s).join('\n'), baseName(f) + '-summary.txt');
+  },
+};
+Object.keys(EXTRA).forEach((id) => REAL_PDF_TOOLS.add(id));
+TOOLS.find((t) => t.id === 'ai-summarizer').name = 'Summarizer';
