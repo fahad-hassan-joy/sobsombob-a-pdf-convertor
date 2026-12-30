@@ -116,3 +116,14 @@ async function processWatermarkPdf(files) {
 
   setProgress(25, `Reading ${sourceFile.name}...`);
   const bytes = await sourceFile.arrayBuffer();
+const pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
+  const font = await pdfDoc.embedFont(StandardFonts.HelveticaBold);
+  const pages = pdfDoc.getPages();
+
+  setProgress(65, `Stamping watermark on ${pages.length} page(s)...`);
+  pages.forEach((page) => {
+    const { width, height } = page.getSize();
+    const fontSize = Math.min(48, width / 12, (width * 0.9) / font.widthOfTextAtSize(wmText, 1));
+    const w = font.widthOfTextAtSize(wmText, fontSize);
+    const rad = (32 * Math.PI) / 180;
+    const off = fontSize * 0.35;
