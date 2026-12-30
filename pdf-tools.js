@@ -206,3 +206,9 @@ async function embedAnyImage(pdfDoc, file, bytes) {
   canvas.width = bmp.width;
   canvas.height = bmp.height;
   const ctx = canvas.getContext('2d');
+ctx.fillStyle = '#fff';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(bmp, 0, 0);
+  const jpgBlob = await new Promise((res) => canvas.toBlob(res, 'image/jpeg', 0.92));
+  return await pdfDoc.embedJpg(await jpgBlob.arrayBuffer());
+}
