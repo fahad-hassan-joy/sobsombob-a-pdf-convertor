@@ -313,7 +313,6 @@ async function processPdfToText(tool, files) {
   return { blob: new Blob(['\ufeff', html], { type: 'application/msword' }), filename: `${base}.doc`, meta: `${pages.length} page(s) to Word (text only)` };
 } 
 
-
 async function renderDocxToPdf(f) {
   const host = document.createElement('div');
   host.style.cssText = 'position:absolute;left:-99999px;top:0;';
@@ -324,3 +323,22 @@ async function renderDocxToPdf(f) {
       className: 'docx', inWrapper: false, breakPages: true, useBase64URL: true,
       renderHeaders: true, renderFooters: true, renderFootnotes: true, renderEndnotes: true,
     });
+try { await document.fonts.ready; } catch (e) {}
+    const pages = [...host.querySelectorAll('section.docx')];
+    if (!pages.length) throw new Error('Could not read this Word file.');
+    let pdf;
+    for (let i = 0; i < pages.length; i++) {
+      setProgress(20 + Math.round(((i + 1) / pages.length) * 70), `Page ${i + 1} of ${pages.length}...`);
+      const el = pages[i];
+      const w = el.offsetWidth, h = el.offsetHeight;
+      const canvas = await html2canvas(el, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+      const o = w > h ? 'l' : 'p';
+      if (!pdf) pdf = new window.jspdf.jsPDF({ unit: 'px', format: [w, h], orientation: o, hotfixes: ['px_scaling'] });
+      else pdf.addPage([w, h], o);
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, w, h);
+    }
+    return { blob: pdf.output('blob'), filename: f.name.replace(/\.[^.]+$/, '') + '.pdf', meta: `${pages.length} page(s), original layout kept` };
+  } finally {
+    host.remove();
+  }
+}
