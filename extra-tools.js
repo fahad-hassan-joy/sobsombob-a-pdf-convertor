@@ -129,3 +129,10 @@ try {
     const pdf = await openPdf(f, val('passInput'));
     return { blob: await rasterPdf(pdf), filename: 'unlocked-' + f.name, meta: 'Password removed (pages are now images)' };
   },
+
+  async 'protect-pdf'([f]) {
+    const p = val('passInput');
+    if (!p) throw new Error('Type a password.');
+    const blob = await rasterPdf(await openPdf(f), { encryption: { userPassword: p, ownerPassword: p, userPermissions: ['print'] } });
+    return { blob, filename: 'protected-' + f.name, meta: 'Basic password lock, not for highly sensitive files' };
+  },
