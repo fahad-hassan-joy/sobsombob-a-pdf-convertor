@@ -107,7 +107,7 @@ deck.defineLayout({ name: 'PDF', width: 10, height: (10 * canvas.height) / canva
     }
     return { blob: await deck.write({ outputType: 'blob' }), filename: baseName(f) + '.pptx', meta: `${pdf.numPages} slide(s), as images` };
   },
-add ocr pdf tool
+
   async 'ocr-pdf'([f]) {
     const images = [];
     if (/\.pdf$/i.test(f.name)) {
@@ -116,3 +116,11 @@ add ocr pdf tool
     } else images.push(f);
     const worker = await Tesseract.createWorker(['eng', 'ben']);
     let text = '';
+try {
+      for (let i = 0; i < images.length; i++) {
+        setProgress(20 + (i / images.length) * 75, `Reading page ${i + 1}`);
+        text += (await worker.recognize(images[i])).data.text + '\n';
+      }
+    } finally { await worker.terminate(); }
+    return textResult(text, baseName(f) + '-ocr.txt');
+  },
