@@ -368,3 +368,10 @@ function addFilesToState(fileListLike) {
     );
   }
 }
+
+function removeFileAt(index) {
+  if (index < 0 || index >= state.selectedFiles.length) return;
+  state.selectedFiles.splice(index, 1);
+  renderFileList();
+  hideDownloadBox();
+}
