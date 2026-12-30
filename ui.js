@@ -375,3 +375,12 @@ function removeFileAt(index) {
   renderFileList();
   hideDownloadBox();
 }
+
+function clearAllFiles() {
+  state.selectedFiles = [];
+  dom.fileInput.value = '';
+  renderFileList();
+  resetProgress();
+  hideBanner();
+  hideDownloadBox();
+}
