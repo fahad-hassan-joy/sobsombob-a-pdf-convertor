@@ -127,3 +127,21 @@ const pdfDoc = await PDFDocument.load(bytes, { ignoreEncryption: true });
     const w = font.widthOfTextAtSize(wmText, fontSize);
     const rad = (32 * Math.PI) / 180;
     const off = fontSize * 0.35;
+page.drawText(wmText, {
+      x: width / 2 - (w / 2) * Math.cos(rad) + off * Math.sin(rad),
+      y: height / 2 - (w / 2) * Math.sin(rad) - off * Math.cos(rad),
+      size: fontSize,
+      font,
+      color: rgb(0.118, 0.227, 0.541),
+      opacity,
+      rotate: degrees(32),
+    });
+  });
+
+  const outBytes = await pdfDoc.save();
+  return {
+    blob: new Blob([outBytes], { type: 'application/pdf' }),
+    filename: `sob-sombob-watermarked-${sourceFile.name.replace(/\.pdf$/i, '')}.pdf`,
+    meta: `Added watermark "${wmText}" to ${pages.length} page(s)`,
+  };
+}
