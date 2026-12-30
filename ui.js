@@ -73,3 +73,24 @@ dom.visibleToolsCount.textContent = String(filtered.length);
             ${isDirectPdf ? 'Live PDF' : tool.category}
           </span>
         </div>
+<div class="flex w-full items-center justify-between gap-2">
+          <h3 class="tool-title font-display text-base font-bold text-slate-900 transition-colors">
+            ${escapeHtml(tool.name)}
+          </h3>
+          <span class="tool-arrow text-sm font-bold text-slate-400 opacity-70 transition-all">→</span>
+        </div>
+
+        <p class="mt-1.5 line-clamp-3 text-xs leading-relaxed text-slate-600">
+          ${escapeHtml(tool.desc)}
+        </p>
+      </button>
+    `;
+  }).join('');
+
+  dom.toolsGrid.querySelectorAll('.tool-card').forEach((card) => {
+    card.addEventListener('click', () => {
+      const toolId = card.getAttribute('data-tool-id');
+      openToolWorkspace(toolId);
+    });
+  });
+}
