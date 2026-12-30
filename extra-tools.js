@@ -19,3 +19,8 @@ async function renderPage(page, scale = 2) {
   await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
   return { canvas, viewport };
 }
+
+async function pageLines(page) {
+  const rows = new Map();
+  for (const it of (await page.getTextContent()).items) {
+    if (!it.str.trim()) continue;
