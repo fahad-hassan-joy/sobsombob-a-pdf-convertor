@@ -361,3 +361,25 @@ async function processWordToPdf(files) {
     const wrap = document.createElement('canvas').getContext('2d');
     wrap.font = font;
     const rows = [];
+text.split('\n').forEach((para) => {
+      let line = '';
+      para.split(' ').forEach((word) => {
+        const t = line ? line + ' ' + word : word;
+        if (wrap.measureText(t).width > W - pad * 2 && line) { rows.push(line); line = word; } else { line = t; }
+      });
+      rows.push(line);
+    });
+    const perPage = Math.floor((H - pad * 2) / lh);
+    const pdfImg = new window.jspdf.jsPDF({ unit: 'pt', format: 'a4' });
+    for (let p = 0; p * perPage < rows.length; p++) {
+      const c = document.createElement('canvas');
+      c.width = W; c.height = H;
+      const g = c.getContext('2d');
+      g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+      g.fillStyle = '#000'; g.font = font; g.textBaseline = 'top';
+      rows.slice(p * perPage, (p + 1) * perPage).forEach((r, i) => g.fillText(r, pad, pad + i * lh));
+      if (p > 0) pdfImg.addPage();
+      pdfImg.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, 595.28, 841.89);
+    }
+    return { blob: pdfImg.output('blob'), filename: f.name.replace(/\.[^.]+$/, '') + '.pdf', meta: 'Converted with Bangla support (text is not selectable)' };
+  }
